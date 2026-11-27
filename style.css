@@ -1,28 +1,52 @@
 /* ==========================================================================
-   STYLE.CSS - Custom Styles & Transitions
+   STYLE.CSS — Design System
    Rafa Gyiza Rashieka Portfolio
+   Aesthetic: Deep Navy × Gold (corporate editorial)
    ========================================================================== */
 
-/* Smooth scrolling for anchor links */
+:root {
+  --brand: #1e5aa8;
+  --brand-deep: #12315e;
+  --night: #0a1c33;
+  --azure: #2f7de1;
+  --gold: #d4af37;
+  --gold-dark: #b8901f;
+  --ink: #16212e;
+  --ink-soft: #5b6b7d;
+  --line: #dfe6ef;
+  --surface: #f6f8fb;
+  --surface-alt: #eef2f7;
+}
+
+/* --------------------------------------------------------------------------
+   Base typography
+   -------------------------------------------------------------------------- */
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 5.5rem;
 }
 
-/* Background subtle grid pattern inspired by modern developer portfolios */
-.bg-grid-pattern {
-  background-image: radial-gradient(rgba(0, 0, 0, 0.07) 1px, transparent 1px);
-  background-size: 28px 28px;
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  letter-spacing: -0.005em;
 }
 
-.dark .bg-grid-pattern {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  letter-spacing: -0.025em;
 }
 
-/* Base transitions for seamless dark/light mode toggle */
+/* Smooth color transitions for theme switching */
 body,
 header,
 nav,
 section,
+footer,
 div,
 button,
 a,
@@ -36,105 +60,368 @@ h3 {
   transition-duration: 200ms;
 }
 
-/* Ambient avatar pulse glow */
-@keyframes ambient-glow {
-  0%, 100% {
-    transform: scale(1);
-    opacity: 0.6;
-  }
-  50% {
-    transform: scale(1.05);
-    opacity: 0.85;
-  }
+/* --------------------------------------------------------------------------
+   Background patterns
+   -------------------------------------------------------------------------- */
+body .bg-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+  background-size: 58px 58px;
 }
 
-.avatar-ambient-glow {
-  animation: ambient-glow 6s ease-in-out infinite;
+body .bg-grid-ink {
+  background-image:
+    linear-gradient(rgba(18, 49, 94, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(18, 49, 94, 0.06) 1px, transparent 1px);
+  background-size: 58px 58px;
 }
 
-/* Glassmorphism Card Style (Vercel / Magic UI aesthetic) */
-.glass-card {
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
-              box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1),
-              border-color 0.25s ease;
+.dark body .bg-grid-ink {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
 }
 
-.glass-card:hover {
-  transform: translateY(-3px);
+/* Legacy dotted pattern (kept for compatibility) */
+body .bg-grid-pattern {
+  background-image: radial-gradient(rgba(18, 49, 94, 0.09) 1px, transparent 1px);
+  background-size: 28px 28px;
 }
 
-/* Project Card Glow & Hover Lift Effect */
-.project-card {
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+.dark body .bg-grid-pattern {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+}
+
+/* --------------------------------------------------------------------------
+   Gold gradient text
+   -------------------------------------------------------------------------- */
+body .text-gradient-gold {
+  background-image: linear-gradient(100deg, #f7e7a8 0%, #d4af37 45%, #b8901f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* --------------------------------------------------------------------------
+   Section rhythm & surfaces
+   -------------------------------------------------------------------------- */
+body #about,
+body #projects,
+body #documentation {
+  background-color: var(--surface);
+}
+
+.dark body #about,
+.dark body #projects,
+.dark body #documentation {
+  background-color: #0f1a26;
+}
+
+body #skills,
+body #experience,
+body #certificates {
+  background-color: #ffffff;
+}
+
+.dark body #skills,
+.dark body #experience,
+.dark body #certificates {
+  background-color: #0b1520;
+}
+
+/* --------------------------------------------------------------------------
+   Cards
+   -------------------------------------------------------------------------- */
+body .glass-card,
+body .project-card,
+body .cert-card {
+  background-color: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 1.5rem;
+  box-shadow: 0 22px 50px -36px rgba(18, 49, 94, 0.55);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.dark body .glass-card,
+.dark body .project-card,
+.dark body .cert-card {
+  background-color: #101c2a;
+  border-color: #22303f;
+  box-shadow: 0 22px 50px -34px rgba(0, 0, 0, 0.7);
+}
+
+body .glass-card,
+body .project-card,
+body .cert-card {
   transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
               box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1),
               border-color 0.3s ease;
 }
 
-.project-card:hover {
+body .glass-card:hover,
+body .project-card:hover,
+body .cert-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 16px 32px -8px rgba(0, 0, 0, 0.08);
+  border-color: rgba(212, 175, 55, 0.55);
+  box-shadow: 0 30px 60px -34px rgba(18, 49, 94, 0.45);
 }
 
-.dark .project-card:hover {
-  box-shadow: 0 20px 36px -10px rgba(16, 185, 129, 0.16);
+.dark body .glass-card:hover,
+.dark body .project-card:hover,
+.dark body .cert-card:hover {
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.8);
 }
 
-/* Certificate Card Glow & Hover Lift Effect */
-.cert-card {
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-              box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-              border-color 0.3s ease;
+/* --------------------------------------------------------------------------
+   Navigation shell (transparent over hero → solid on scroll)
+   -------------------------------------------------------------------------- */
+body #site-header {
+  transition: background-color 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
-.cert-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 16px 32px -8px rgba(0, 0, 0, 0.08);
+body #site-header .nav-link {
+  position: relative;
+  color: rgba(255, 255, 255, 0.82);
+  transition: color 0.25s ease;
 }
 
-.dark .cert-card:hover {
-  box-shadow: 0 20px 36px -10px rgba(16, 185, 129, 0.16);
+body #site-header .nav-link:hover,
+body #site-header .nav-link.is-active {
+  color: #ffffff;
 }
 
-/* Certificate Card Staggered Fade-In Animation */
-.cert-card.animate-fade-in {
-  animation: certFadeIn 0.35s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+body #site-header .nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  height: 2px;
+  width: 0;
+  background: var(--gold);
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body #site-header .nav-link:hover::after,
+body #site-header .nav-link.is-active::after {
+  width: 100%;
+}
+
+body #site-header .brand-name {
+  color: #ffffff;
+  transition: color 0.25s ease;
+}
+
+body #site-header .nav-icon-btn {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.22);
+  background-color: rgba(255, 255, 255, 0.06);
+  transition: all 0.25s ease;
+}
+
+body #site-header .nav-icon-btn:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+/* Solid state */
+body #site-header.is-solid {
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 16px 40px -34px rgba(18, 49, 94, 0.7);
+}
+
+.dark body #site-header.is-solid {
+  background-color: rgba(11, 21, 32, 0.92);
+  border-bottom-color: #22303f;
+}
+
+body #site-header.is-solid .nav-link {
+  color: #4d627a;
+}
+
+body #site-header.is-solid .nav-link:hover,
+body #site-header.is-solid .nav-link.is-active {
+  color: var(--ink);
+}
+
+.dark body #site-header.is-solid .nav-link {
+  color: #b9c6d4;
+}
+
+.dark body #site-header.is-solid .nav-link:hover,
+.dark body #site-header.is-solid .nav-link.is-active {
+  color: #ffffff;
+}
+
+body #site-header.is-solid .brand-name {
+  color: var(--ink);
+}
+
+.dark body #site-header.is-solid .brand-name {
+  color: #ffffff;
+}
+
+body #site-header.is-solid .nav-icon-btn {
+  color: var(--ink);
+  border-color: var(--line);
+  background-color: #ffffff;
+}
+
+body #site-header.is-solid .nav-icon-btn:hover {
+  background-color: var(--surface);
+  border-color: #c6d2e0;
+}
+
+.dark body #site-header.is-solid .nav-icon-btn {
+  color: #e6edf5;
+  background-color: #101c2a;
+  border-color: #22303f;
+}
+
+.dark body #site-header.is-solid .nav-icon-btn:hover {
+  background-color: #16232f;
+}
+
+/* Mobile panel */
+body #mobile-menu {
+  background-color: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-top: 1px solid var(--line);
+}
+
+.dark body #mobile-menu {
+  background-color: rgba(11, 21, 32, 0.98);
+  border-top-color: #22303f;
+}
+
+/* --------------------------------------------------------------------------
+   Section label (gold rule + uppercase tracking)
+   -------------------------------------------------------------------------- */
+body .section-label > span:first-child {
+  display: none;
+}
+
+body .section-label::before {
+  content: "";
+  display: block;
+  width: 1.5rem;
+  height: 1px;
+  flex-shrink: 0;
+  background-color: var(--gold);
+}
+
+/* --------------------------------------------------------------------------
+   Scroll reveal
+   -------------------------------------------------------------------------- */
+.reveal {
   opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
 }
 
-@keyframes certFadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(12px) scale(0.97);
-  }
-  to {
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: none;
+    transition: none;
+  }
+
+  html {
+    scroll-behavior: auto;
   }
 }
 
-/* Certificate Filter Tab Active State */
-.cert-tab-btn.active {
+/* --------------------------------------------------------------------------
+   Preloader
+   -------------------------------------------------------------------------- */
+body #preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--night);
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+  /* Safety net: never block the page if JavaScript fails */
+  animation: preloaderSafety 0.4s ease 3.2s forwards;
+}
+
+@keyframes preloaderSafety {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+body #preloader.is-done {
+  opacity: 0;
+  visibility: hidden;
   pointer-events: none;
 }
 
-/* Timeline Node Effect */
-.timeline-item:hover .timeline-node {
-  transform: scale(1.25);
-  background-color: #10b981;
-  box-shadow: 0 0 15px rgba(16, 185, 129, 0.45);
+body #preloader .preloader-bar {
+  animation: preloaderFill 0.9s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  transform-origin: left;
+  transform: scaleX(0);
 }
 
-/* Smooth Fade In Animation for Filtered Items */
+@keyframes preloaderFill {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Hero portrait frame
+   -------------------------------------------------------------------------- */
+body .portrait-frame {
+  position: relative;
+  border-radius: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  padding: 0.75rem;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+body .portrait-frame img {
+  border-radius: 1.5rem;
+  filter: grayscale(15%) contrast(1.03);
+  transition: filter 0.6s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body .portrait-frame:hover img {
+  filter: grayscale(0%) contrast(1.05);
+  transform: scale(1.02);
+}
+
+/* --------------------------------------------------------------------------
+   Timeline
+   -------------------------------------------------------------------------- */
+body .timeline-item:hover .timeline-node {
+  transform: scale(1.3);
+  background-color: var(--gold);
+  box-shadow: 0 0 18px rgba(212, 175, 55, 0.55);
+}
+
 @keyframes fadeInScale {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -142,92 +429,218 @@ h3 {
   }
 }
 
-.timeline-item.animate-fade-in {
-  animation: fadeInScale 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+body .timeline-item.animate-fade-in {
+  animation: fadeInScale 0.35s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 
-/* ==========================================================================
-   Visual Documentation Thumbnail & Vercel Glow Effects
-   ========================================================================== */
-.doc-thumbnail,
-.doc-gallery-item {
+/* --------------------------------------------------------------------------
+   Documentation gallery
+   -------------------------------------------------------------------------- */
+body .doc-thumbnail,
+body .doc-gallery-item {
   position: relative;
   overflow: hidden;
-  border-radius: 0.875rem;
-  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-              box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-              border-color 0.3s ease;
+  border-radius: 1rem;
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+              border-color 0.35s ease;
 }
 
-.doc-thumbnail:hover,
-.doc-gallery-item:hover {
-  transform: translateY(-3px);
-  border-color: rgba(16, 185, 129, 0.6) !important;
-  box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.2), 0 0 15px -2px rgba(16, 185, 129, 0.25);
+body .doc-thumbnail:hover,
+body .doc-gallery-item:hover {
+  transform: translateY(-4px);
+  border-color: rgba(212, 175, 55, 0.7) !important;
+  box-shadow: 0 18px 40px -18px rgba(18, 49, 94, 0.45);
 }
 
-.doc-thumbnail img,
-.doc-gallery-item img {
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.3s ease;
+body .doc-thumbnail img,
+body .doc-gallery-item img {
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), filter 0.3s ease;
 }
 
-.doc-thumbnail:hover img,
-.doc-gallery-item:hover img {
-  transform: scale(1.06);
+body .doc-thumbnail:hover img,
+body .doc-gallery-item:hover img {
+  transform: scale(1.07);
 }
 
-/* Certificate Show More Button Hover */
-#cert-show-more-btn {
+/* --------------------------------------------------------------------------
+   Certificate cards
+   -------------------------------------------------------------------------- */
+body .cert-card.animate-fade-in {
+  animation: certFadeIn 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  opacity: 0;
+}
+
+@keyframes certFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+body .cert-tab-btn.active {
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   Buttons & links
+   -------------------------------------------------------------------------- */
+body .btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  background: var(--gold);
+  color: #16212e;
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.9rem 1.9rem;
+  box-shadow: 0 18px 38px -18px rgba(212, 175, 55, 0.85);
+  transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+body .btn-gold:hover {
+  background: #c79f2c;
+  transform: translateY(-2px);
+  box-shadow: 0 22px 44px -18px rgba(212, 175, 55, 0.95);
+}
+
+body .btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.9rem 1.9rem;
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+body .btn-outline:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.55);
+  transform: translateY(-2px);
+}
+
+/* Show-more / social glow */
+body #cert-show-more-btn,
+body .social-glow-btn {
   transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-#cert-show-more-btn:hover {
+body #cert-show-more-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px -4px rgba(16, 185, 129, 0.25);
+  box-shadow: 0 14px 30px -14px rgba(212, 175, 55, 0.55);
 }
 
-/* Social Glow Buttons (Vercel Dark Mode Aesthetic) */
-.social-glow-btn {
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.social-glow-btn:hover {
+body .social-glow-btn:hover {
   transform: translateY(-2px);
-  border-color: rgba(16, 185, 129, 0.5) !important;
-  box-shadow: 0 8px 20px -4px rgba(16, 185, 129, 0.25);
+  border-color: rgba(212, 175, 55, 0.6) !important;
+  box-shadow: 0 14px 30px -16px rgba(18, 49, 94, 0.45);
 }
 
-/* Contact Inputs & Form Styling */
-.contact-input {
+/* --------------------------------------------------------------------------
+   Forms
+   -------------------------------------------------------------------------- */
+body .contact-input {
   transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  background-color: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: var(--ink);
 }
 
-.contact-input:focus {
+.dark body .contact-input {
+  background-color: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #eaf1f9;
+}
+
+body .contact-input::placeholder {
+  color: #78889c;
+}
+
+.dark body .contact-input::placeholder {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+body select.contact-input {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7f96' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 1rem;
+  cursor: pointer;
+}
+
+body .contact-input:focus {
   outline: none;
-  border-color: #10b981;
-  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.22);
 }
 
-/* Universal Lightbox Modal Styles */
-#lightbox-modal {
+/* --------------------------------------------------------------------------
+   Modals
+   -------------------------------------------------------------------------- */
+body #lightbox-modal {
   transition: opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-#lightbox-modal.active {
+body #lightbox-modal.active {
   display: flex;
 }
 
-#lightbox-modal-content {
+body #lightbox-modal-content {
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
 }
 
-#lightbox-modal.active #lightbox-modal-content {
+body #lightbox-modal.active #lightbox-modal-content {
   transform: scale(1);
   opacity: 1;
 }
 
-#lightbox-modal:not(.active) #lightbox-modal-content {
+body #lightbox-modal:not(.active) #lightbox-modal-content {
   transform: scale(0.95);
   opacity: 0;
 }
 
+/* --------------------------------------------------------------------------
+   Floating actions
+   -------------------------------------------------------------------------- */
+body .float-action {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+body .float-action:hover {
+  transform: translateY(-3px) scale(1.03);
+}
+
+/* --------------------------------------------------------------------------
+   Ambient glow keyframes
+   -------------------------------------------------------------------------- */
+@keyframes ambient-glow {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 0.8;
+  }
+}
+
+body .avatar-ambient-glow {
+  animation: ambient-glow 7s ease-in-out infinite;
+}

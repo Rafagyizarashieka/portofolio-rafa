@@ -114,12 +114,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Update active styling for tab buttons
         expTabBtns.forEach(b => {
-          b.classList.remove('active', 'bg-neutral-900', 'text-white', 'dark:bg-white', 'dark:text-neutral-950', 'border-transparent', 'shadow-sm');
-          b.classList.add('bg-neutral-100', 'dark:bg-neutral-900/80', 'text-neutral-600', 'dark:text-neutral-400', 'border-neutral-200', 'dark:border-neutral-800');
+          b.classList.remove('active', 'bg-gold-500', 'text-brand-night', 'border-gold-500', 'shadow-sm');
+          b.classList.add('bg-surface', 'dark:bg-neutral-900/80', 'text-ink-soft', 'dark:text-neutral-400', 'border-line', 'dark:border-neutral-800');
         });
 
-        btn.classList.add('active', 'bg-neutral-900', 'text-white', 'dark:bg-white', 'dark:text-neutral-950', 'border-transparent', 'shadow-sm');
-        btn.classList.remove('bg-neutral-100', 'dark:bg-neutral-900/80', 'text-neutral-600', 'dark:text-neutral-400', 'border-neutral-200', 'dark:border-neutral-800');
+        btn.classList.add('active', 'bg-gold-500', 'text-brand-night', 'border-gold-500', 'shadow-sm');
+        btn.classList.remove('bg-surface', 'dark:bg-neutral-900/80', 'text-ink-soft', 'dark:text-neutral-400', 'border-line', 'dark:border-neutral-800');
 
         // Filter timeline items
         timelineItems.forEach(item => {
@@ -346,10 +346,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Update active tab styling
         certTabBtns.forEach(b => {
-          b.classList.remove('active', 'bg-emerald-500', 'text-white', 'border-emerald-500', 'shadow-sm');
+          b.classList.remove('active', 'bg-gold-500', 'text-brand-night', 'border-gold-500', 'shadow-sm');
           b.classList.add('bg-white/70', 'dark:bg-neutral-900/60', 'text-neutral-700', 'dark:text-neutral-300', 'border-neutral-200/80', 'dark:border-neutral-700');
         });
-        btn.classList.add('active', 'bg-emerald-500', 'text-white', 'border-emerald-500', 'shadow-sm');
+        btn.classList.add('active', 'bg-gold-500', 'text-brand-night', 'border-gold-500', 'shadow-sm');
         btn.classList.remove('bg-white/70', 'dark:bg-neutral-900/60', 'text-neutral-700', 'dark:text-neutral-300', 'border-neutral-200/80', 'dark:border-neutral-700');
 
         renderCertCards(filter);
@@ -539,5 +539,94 @@ document.addEventListener('DOMContentLoaded', () => {
         behavior: 'smooth'
       });
     });
+  }
+
+  // ---------------------------------------------------------------------------
+  // 8. Preloader (branded intro, auto-dismiss)
+  // ---------------------------------------------------------------------------
+  const preloader = document.getElementById('preloader');
+
+  function dismissPreloader() {
+    if (preloader) preloader.classList.add('is-done');
+  }
+
+  if (preloader) {
+    window.addEventListener('load', () => setTimeout(dismissPreloader, 300));
+    // Safety net in case the load event never fires
+    setTimeout(dismissPreloader, 2600);
+  }
+
+  // ---------------------------------------------------------------------------
+  // 9. Sticky navigation: transparent over hero → solid on scroll
+  // ---------------------------------------------------------------------------
+  const siteHeader = document.getElementById('site-header');
+  const navLinks = document.querySelectorAll('#site-header .nav-link');
+  const pageSections = Array.from(document.querySelectorAll('main section[id]'));
+
+  function updateHeaderState() {
+    const scrollY = window.scrollY;
+
+    if (siteHeader) {
+      siteHeader.classList.toggle('is-solid', scrollY > 24);
+    }
+
+    if (backToTopBtn) {
+      if (scrollY > 500) {
+        backToTopBtn.classList.remove('hidden');
+        backToTopBtn.classList.add('flex');
+      } else {
+        backToTopBtn.classList.add('hidden');
+        backToTopBtn.classList.remove('flex');
+      }
+    }
+
+    let currentSection = '';
+    pageSections.forEach(section => {
+      if (scrollY >= section.offsetTop - 160) {
+        currentSection = section.id;
+      }
+    });
+
+    navLinks.forEach(link => {
+      link.classList.toggle('is-active', link.getAttribute('href') === '#' + currentSection);
+    });
+  }
+
+  window.addEventListener('scroll', updateHeaderState, { passive: true });
+  updateHeaderState();
+
+  // ---------------------------------------------------------------------------
+  // 10. Scroll reveal animations
+  // ---------------------------------------------------------------------------
+  // Only elements that start below the fold get the reveal treatment, so nothing
+  // already on screen ever flashes hidden, and content stays visible without JS.
+  const revealElements = Array.from(document.querySelectorAll(
+    '#about .glass-card, #skills .glass-card, #projects .project-card, #documentation .doc-gallery-item, .section-label'
+  ));
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if ('IntersectionObserver' in window && !prefersReducedMotion) {
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0, rootMargin: '0px 0px 120px 0px' });
+
+    revealElements.forEach((el, index) => {
+      if (el.getBoundingClientRect().top > window.innerHeight) {
+        el.classList.add('reveal');
+        el.style.transitionDelay = `${(index % 4) * 70}ms`;
+        revealObserver.observe(el);
+      }
+    });
+
+    // Failsafe: nothing stays invisible, whatever happens to the observer
+    window.setTimeout(() => {
+      revealElements.forEach(el => el.classList.add('is-visible'));
+    }, 6000);
   }
 });
