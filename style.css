@@ -97,7 +97,7 @@ body .bg-grid-pattern {
    Gold gradient text
    -------------------------------------------------------------------------- */
 body .text-gradient-gold {
-  background-image: linear-gradient(100deg, #f7e7a8 0%, #d4af37 45%, #b8901f 100%);
+  background-image: linear-gradient(100deg, #fdf4cd 0%, #e8cd6d 48%, #d4af37 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -115,7 +115,7 @@ body #documentation {
 .dark body #about,
 .dark body #projects,
 .dark body #documentation {
-  background-color: #0f1a26;
+  background-color: #0d1824;
 }
 
 body #skills,
@@ -300,6 +300,62 @@ body #mobile-menu {
 }
 
 /* --------------------------------------------------------------------------
+   Keyboard skip link (must win over the utility classes it toggles)
+   -------------------------------------------------------------------------- */
+body a.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+body a.skip-link:focus,
+body a.skip-link:focus-visible {
+  position: fixed;
+  left: 1.25rem;
+  top: 5.25rem;
+  bottom: auto;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  padding: 0.75rem 1.5rem;
+  border-radius: 9999px;
+  background: var(--gold);
+  color: var(--night);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.55);
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   Focus visibility (keyboard navigation)
+   -------------------------------------------------------------------------- */
+body a:focus-visible,
+body button:focus-visible,
+body input:focus-visible,
+body select:focus-visible,
+body textarea:focus-visible,
+body [tabindex]:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+body .contact-input:focus-visible {
+  outline: none;
+}
+
+/* --------------------------------------------------------------------------
    Section label (gold rule + uppercase tracking)
    -------------------------------------------------------------------------- */
 body .section-label > span:first-child {
@@ -356,7 +412,7 @@ body #preloader {
   background: var(--night);
   transition: opacity 0.5s ease, visibility 0.5s ease;
   /* Safety net: never block the page if JavaScript fails */
-  animation: preloaderSafety 0.4s ease 3.2s forwards;
+  animation: preloaderSafety 0.4s ease 2.6s forwards;
 }
 
 @keyframes preloaderSafety {
@@ -371,6 +427,12 @@ body #preloader.is-done {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
+}
+
+/* Repeat visits within a session: no intro, no fade */
+body #preloader.is-instant {
+  transition: none;
+  animation: none;
 }
 
 body #preloader .preloader-bar {
@@ -554,6 +616,11 @@ body .social-glow-btn:hover {
 /* --------------------------------------------------------------------------
    Forms
    -------------------------------------------------------------------------- */
+.dark body #contact .contact-gradient {
+  background-image: linear-gradient(150deg, #060f1c 0%, #0d2340 55%, #123b6b 100%);
+  opacity: 1;
+}
+
 body .contact-input {
   transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
   background-color: rgba(255, 255, 255, 0.94);
@@ -572,7 +639,7 @@ body .contact-input::placeholder {
 }
 
 .dark body .contact-input::placeholder {
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(255, 255, 255, 0.58);
 }
 
 body select.contact-input {

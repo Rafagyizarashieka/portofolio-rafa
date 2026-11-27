@@ -212,9 +212,9 @@ document.addEventListener('DOMContentLoaded', () => {
   ];
 
   // ===== SVG Icon Templates =====
-  const svgCheck = `<svg class="w-3 h-3 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>`;
-  const svgBuilding = `<svg class="w-3.5 h-3.5 text-emerald-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>`;
-  const svgExternal = `<svg class="w-3 h-3 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>`;
+  const svgCheck = `<svg class="w-3 h-3 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>`;
+  const svgBuilding = `<svg class="w-3.5 h-3.5 text-gold-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>`;
+  const svgExternal = `<svg class="w-3 h-3 text-gold-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>`;
   const svgPdf = `<svg class="w-12 h-12 text-red-400/70 dark:text-red-400/50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 13h6m-6 3h4"></path></svg>`;
 
   // ===== Render Certificate Cards with Show More & Filter Tabs =====
@@ -268,7 +268,7 @@ document.addEventListener('DOMContentLoaded', () => {
         : `<a href="${cert.file}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-neutral-100 hover:bg-neutral-200 dark:bg-neutral-800 dark:hover:bg-neutral-700 text-neutral-800 dark:text-neutral-200 border border-neutral-200/80 dark:border-neutral-700/60 transition-all duration-200"><span>Lihat PDF</span>${svgExternal}</a>`;
 
       const card = document.createElement('div');
-      card.className = 'cert-card group flex flex-col justify-between overflow-hidden rounded-2xl bg-white/70 dark:bg-neutral-900/60 border border-neutral-200/80 dark:border-neutral-800 hover:border-emerald-500/50 dark:hover:border-emerald-500/50 shadow-sm transition-all duration-300';
+      card.className = 'cert-card group flex flex-col justify-between overflow-hidden rounded-2xl bg-white/70 dark:bg-neutral-900/60 border border-neutral-200/80 dark:border-neutral-800 hover:border-gold-500/50 dark:hover:border-gold-500/50 shadow-sm transition-all duration-300';
       card.style.animationDelay = `${(idx % 8) * 35}ms`;
       card.classList.add('animate-fade-in');
 
@@ -276,7 +276,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="relative aspect-video overflow-hidden bg-neutral-100 dark:bg-neutral-950/80 border-b border-neutral-200/70 dark:border-neutral-800/70">
           ${previewContent}
           <div class="absolute top-2.5 right-2.5">
-            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-neutral-900/85 backdrop-blur-md text-emerald-400 border border-emerald-500/40 shadow-sm">
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-neutral-900/85 backdrop-blur-md text-gold-400 border border-gold-500/40 shadow-sm">
               ${svgCheck}
               <span>Verified</span>
             </span>
@@ -284,7 +284,7 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
         <div class="p-4 flex-1 flex flex-col justify-between space-y-2.5">
           <div class="space-y-1.5">
-            <h3 class="text-sm font-bold text-neutral-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors line-clamp-2">${cert.title}</h3>
+            <h3 class="text-sm font-bold text-neutral-900 dark:text-white group-hover:text-gold-700 dark:group-hover:text-gold-400 transition-colors line-clamp-2">${cert.title}</h3>
             <p class="text-xs text-neutral-500 dark:text-neutral-400 flex items-center gap-1.5">
               ${svgBuilding}
               <span class="truncate">${cert.issuer}</span>
@@ -512,6 +512,23 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const contactForm = document.getElementById('contact-form');
 
+  // Show a confirmation banner when FormSubmit redirects back with ?sent=1
+  if (window.location.search.includes('sent=1')) {
+    const successAlert = document.getElementById('form-success-alert');
+    if (successAlert) {
+      successAlert.classList.remove('hidden');
+      successAlert.classList.add('flex');
+      const contactSection = document.getElementById('contact');
+      if (contactSection) {
+        window.setTimeout(() => contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' }), 400);
+      }
+    }
+    // Keep the URL clean without triggering a reload
+    if (window.history.replaceState) {
+      window.history.replaceState({}, '', window.location.pathname + '#contact');
+    }
+  }
+
   if (contactForm) {
     contactForm.addEventListener('submit', () => {
       const submitBtn = contactForm.querySelector('button[type="submit"]');
@@ -551,9 +568,24 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   if (preloader) {
-    window.addEventListener('load', () => setTimeout(dismissPreloader, 300));
-    // Safety net in case the load event never fires
-    setTimeout(dismissPreloader, 2600);
+    // Only show the intro once per browser session; repeat visits skip straight in.
+    let seenBefore = false;
+    try {
+      seenBefore = sessionStorage.getItem('introSeen') === '1';
+      sessionStorage.setItem('introSeen', '1');
+    } catch (err) {
+      seenBefore = false;
+    }
+
+    if (seenBefore) {
+      preloader.classList.add('is-instant', 'is-done');
+    } else if (document.readyState === 'complete') {
+      setTimeout(dismissPreloader, 250);
+    } else {
+      window.addEventListener('load', () => setTimeout(dismissPreloader, 250));
+      // Safety net in case the load event never fires
+      setTimeout(dismissPreloader, 2000);
+    }
   }
 
   // ---------------------------------------------------------------------------

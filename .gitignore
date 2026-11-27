@@ -1,0 +1,15 @@
+﻿# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Dependencies (site has no build step, but keep safe)
+node_modules/
+
+# Local scratch
+*.local.*
