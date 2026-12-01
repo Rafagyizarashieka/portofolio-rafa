@@ -14,13 +14,18 @@
 ## 3. Structure & Component Guidelines
 - **Navbar:** Desain minimalis, transparan atau buram (*blur/glassmorphism*), fixed di atas dengan navigasi section yang mulus (*smooth scroll*).
 - **Hero Section:** Fokus pada tipografi tebal, perkenalan singkat yang menonjol, dan tombol *Call to Action* (CTA) yang jelas.
-- **Projects Section:** Ditampilkan menggunakan tata letak *Card Grid* yang rapi. Setiap kartu harus memiliki ruang untuk judul, deskripsi, *tech stack*, dan tautan *live preview*.
+- **Projects Section:** Ditampilkan menggunakan tata letak *Card Grid* yang rapi. Setiap kartu berisi judul, peran, deskripsi, *tech stack*, dan tombol **Studi Kasus** yang membuka modal detail (tantangan, pendekatan, hasil, media, tautan).
+  - Kartu proyek **tidak** menampilkan gambar preview. Semua screenshot proyek dipusatkan pada section Dokumentasi, kategori **Proyek**, agar tidak ada gambar yang tertukar antar proyek.
+  - Kategori kartu disimpan pada atribut `data-project-category` (`thesis`, `web`, `game`) dan dipakai oleh filter.
+- **Documentation Section:** Galeri dirender dari `docData` di `script.js` dengan filter kategori (Semua / Kegiatan / Proyek), tombol *Lihat Semua*, serta lightbox yang mendukung tombol sebelumnya/berikutnya dan tombol panah keyboard.
 - **Assets Directory Reference:**
   - Dokumen: `assets/dokumen-kelulusan/`
   - CV & Portofolio: `assets/portofolio-cv/`
-  - Project Media: `assets/project/`
-  - Sertifikat: `assets/sertifikat/`
-  - foto-pribadi: `assets/foto-pribadi/` 
+  - Project Media: `assets/Project/`
+  - Sertifikat: `assets/Sertifikat/`
+  - foto-pribadi: `assets/foto-pribadi/`
+  - **Hasil optimasi (dipakai halaman):** `assets/optimized/` — WebP, dipakai untuk galeri dokumentasi, screenshot proyek, dan preview sertifikat. File asli tetap disimpan sebagai sumber.
+  - Aturan penamaan optimasi: `kegiatan-XX-800.webp` (thumbnail) dan `kegiatan-XX-1600.webp` (lightbox).
 
 ## 4. Code Quality
 - Tulis kode HTML yang semantik (`<header>`, `<main>`, `<section>`, `<footer>`).

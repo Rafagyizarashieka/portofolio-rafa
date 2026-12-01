@@ -71,6 +71,19 @@
       'projects.label': 'Featured Projects • Proyek Pilihan',
       'projects.title': 'Karya, Inovasi, & Kontribusi Nyata',
       'projects.lead': 'Kumpulan proyek pilihan yang mencakup otomatisasi skripsi, kecerdasan buatan (NLP), web enterprise, game edukasi AR, serta platform profil organisasi.',
+      'projects.caseStudy': 'Studi Kasus',
+      'projects.filter.all': 'Semua',
+      'projects.filter.thesis': 'Skripsi & Riset',
+      'projects.filter.web': 'Web & Enterprise',
+      'projects.filter.game': 'Game & Edukasi',
+
+      'projectModal.challenge': 'Tantangan',
+      'projectModal.approach': 'Pendekatan',
+      'projectModal.result': 'Hasil',
+      'projectModal.viewDoc': 'Lihat Dokumen',
+      'projectModal.watchDemo': 'Tonton Demo',
+      'projectModal.seeGallery': 'Lihat di Dokumentasi',
+      'projectModal.discuss': 'Diskusikan Proyek Ini',
 
       'exp.label': 'Pengalaman & Rekam Jejak • Experience',
       'exp.title': 'Perjalanan Profesional, Riset, & Kepemimpinan',
@@ -80,9 +93,14 @@
       'exp.tab.organization': 'Organisasi & Kepemimpinan (5)',
       'exp.tab.committee': 'Kepanitiaan & Pengabdian (4)',
 
-      'docs.label': 'Dokumentasi Kegiatan • Documentation Gallery',
-      'docs.title': 'Rekam Jejak & Dokumentasi Visual Kegiatan',
-      'docs.lead': 'Koleksi dokumentasi visual kegiatan riset dosen UPI, operasional magang industri di PT PLN UP2D, kepemimpinan legislatif kampus, musyawarah mahasiswa, hingga pengabdian masyarakat.',
+      'docs.label': 'Dokumentasi & Proyek • Documentation Gallery',
+      'docs.title': 'Rekam Jejak & Dokumentasi Visual',
+      'docs.lead': 'Koleksi dokumentasi visual kegiatan riset dosen UPI, operasional magang industri di PT PLN UP2D, kepemimpinan legislatif kampus, musyawarah mahasiswa, hingga pengabdian masyarakat — lengkap dengan tangkapan layar proyek yang telah dikerjakan.',
+      'docs.tab.all': 'Semua',
+      'docs.tab.activity': 'Kegiatan',
+      'docs.tab.project': 'Proyek',
+      'docs.showAll': 'Lihat Semua Dokumentasi',
+      'docs.showLess': 'Tampilkan Lebih Sedikit',
 
       'certs.label': 'Sertifikasi & Prestasi • Certifications & Awards',
       'certs.title': 'Sertifikasi Profesional & Rekognisi Prestasi',
@@ -122,6 +140,23 @@
       'form.sending': 'Mengirim pesan...',
       'form.sent': 'Pesan terkirim. Terima kasih! Saya akan membalas secepatnya.',
       'form.error': 'Pesan gagal terkirim. Silakan coba lagi atau hubungi saya lewat WhatsApp.',
+      'form.errName': 'Mohon isi nama lengkap Anda.',
+      'form.errEmail': 'Masukkan alamat email yang valid.',
+      'form.errMessage': 'Tuliskan pesan Anda (minimal 10 karakter).',
+      'form.waSend': 'Kirim lewat WhatsApp',
+      'form.fallback': 'Email belum bisa terkirim. Isi pesan Anda sudah saya siapkan di WhatsApp — tinggal tekan kirim.',
+      'form.notActivated': 'Layanan email sedang disiapkan. Silakan gunakan WhatsApp di bawah ini, pesan Anda tidak akan hilang.',
+      'cmd.placeholder': 'Cari halaman, proyek, atau sertifikat...',
+      'cmd.empty': 'Tidak ada hasil. Coba kata kunci lain.',
+      'cmd.navigate': 'navigasi',
+      'cmd.open': 'buka',
+      'cmd.close': 'tutup',
+      'cmd.cv': 'Unduh CV',
+      'cmd.group.section': 'Bagian',
+      'cmd.group.project': 'Proyek',
+      'cmd.group.cert': 'Sertifikat',
+      'cmd.group.link': 'Tautan',
+      'hero.available': 'Tersedia untuk peluang baru',
       'form.orDirect': 'Atau langsung hubungi via',
 
       'cert.credential': 'Kredensial',
@@ -142,12 +177,16 @@
       'a11y.menu': 'Buka menu navigasi',
       'a11y.closePhoto': 'Tutup pratinjau foto',
       'a11y.closeCert': 'Tutup pratinjau sertifikat',
+      'a11y.closeProject': 'Tutup studi kasus proyek',
+      'a11y.prevPhoto': 'Foto sebelumnya',
+      'a11y.nextPhoto': 'Foto berikutnya',
       'a11y.wa': 'Chat WhatsApp dengan Rafa',
       'a11y.email': 'Kirim email ke Rafa',
       'a11y.top': 'Kembali ke atas',
+      'a11y.search': 'Buka pencarian cepat',
+      'a11y.localTime': 'Waktu lokal Bandung',
       'meta.title': 'Rafa Gyiza Rashieka | QA Tester & Full-Stack Developer',
       'meta.description': 'Portofolio Rafa Gyiza Rashieka — S1 Software Engineering Graduate (UPI, IPK 3.76), QA Tester & Full-Stack Developer. Spesialis pengujian perangkat lunak, otomatisasi, dan pengembangan web.',
-      'docs.itemTitle': 'Dokumentasi Kegiatan',
     },
 
     en: {
@@ -210,6 +249,19 @@
       'projects.label': 'Featured Projects • Selected Work',
       'projects.title': 'Work, Innovation, & Real Contribution',
       'projects.lead': 'A selection of projects spanning thesis automation, artificial intelligence (NLP), enterprise web, AR educational games, and organisation profile platforms.',
+      'projects.caseStudy': 'Case Study',
+      'projects.filter.all': 'All',
+      'projects.filter.thesis': 'Thesis & Research',
+      'projects.filter.web': 'Web & Enterprise',
+      'projects.filter.game': 'Game & Education',
+
+      'projectModal.challenge': 'Challenge',
+      'projectModal.approach': 'Approach',
+      'projectModal.result': 'Result',
+      'projectModal.viewDoc': 'View Document',
+      'projectModal.watchDemo': 'Watch Demo',
+      'projectModal.seeGallery': 'View in Documentation',
+      'projectModal.discuss': 'Discuss This Project',
 
       'exp.label': 'Experience & Track Record',
       'exp.title': 'Professional, Research, & Leadership Journey',
@@ -219,9 +271,14 @@
       'exp.tab.organization': 'Organisation & Leadership (5)',
       'exp.tab.committee': 'Committee & Service (4)',
 
-      'docs.label': 'Documentation Gallery',
+      'docs.label': 'Documentation & Projects',
       'docs.title': 'Track Record & Visual Documentation',
-      'docs.lead': 'A visual documentation collection covering UPI lecturer research, industry internship operations at PT PLN UP2D, campus legislative leadership, student assemblies, and community service.',
+      'docs.lead': 'A visual documentation collection covering UPI lecturer research, industry internship operations at PT PLN UP2D, campus legislative leadership, student assemblies, and community service — plus screenshots of the projects I have built.',
+      'docs.tab.all': 'All',
+      'docs.tab.activity': 'Activities',
+      'docs.tab.project': 'Projects',
+      'docs.showAll': 'View All Documentation',
+      'docs.showLess': 'Show Less',
 
       'certs.label': 'Certifications & Awards',
       'certs.title': 'Professional Certifications & Award Recognition',
@@ -261,6 +318,23 @@
       'form.sending': 'Sending message...',
       'form.sent': 'Message sent. Thank you! I will reply as soon as possible.',
       'form.error': 'The message could not be sent. Please try again or reach me on WhatsApp.',
+      'form.errName': 'Please enter your full name.',
+      'form.errEmail': 'Please enter a valid email address.',
+      'form.errMessage': 'Please write your message (at least 10 characters).',
+      'form.waSend': 'Send via WhatsApp',
+      'form.fallback': 'Email delivery is unavailable right now. Your message is ready in WhatsApp — just hit send.',
+      'form.notActivated': 'The email service is still being set up. Please use WhatsApp below, your message will not be lost.',
+      'cmd.placeholder': 'Search pages, projects, or certificates...',
+      'cmd.empty': 'No results. Try another keyword.',
+      'cmd.navigate': 'navigate',
+      'cmd.open': 'open',
+      'cmd.close': 'close',
+      'cmd.cv': 'Download CV',
+      'cmd.group.section': 'Sections',
+      'cmd.group.project': 'Projects',
+      'cmd.group.cert': 'Certificates',
+      'cmd.group.link': 'Links',
+      'hero.available': 'Available for new opportunities',
       'form.orDirect': 'Or reach me directly via',
 
       'cert.credential': 'Credential',
@@ -281,12 +355,162 @@
       'a11y.menu': 'Open navigation menu',
       'a11y.closePhoto': 'Close photo preview',
       'a11y.closeCert': 'Close certificate preview',
+      'a11y.closeProject': 'Close project case study',
+      'a11y.prevPhoto': 'Previous photo',
+      'a11y.nextPhoto': 'Next photo',
       'a11y.wa': 'Chat with Rafa on WhatsApp',
       'a11y.email': 'Send an email to Rafa',
       'a11y.top': 'Back to top',
+      'a11y.search': 'Open quick search',
+      'a11y.localTime': 'Bandung local time',
       'meta.title': 'Rafa Gyiza Rashieka | QA Tester & Full-Stack Developer',
       'meta.description': 'Rafa Gyiza Rashieka\u2019s portfolio — Software Engineering graduate (UPI, GPA 3.76), QA Tester & Full-Stack Developer. Specialising in software testing, automation, and web development.',
-      'docs.itemTitle': 'Activity Documentation',
+    },
+  };
+
+  // ---------------------------------------------------------------------------
+  // Project case-study copy, keyed by the card's data-project-id.
+  // ---------------------------------------------------------------------------
+  const projectDetails = {
+    'live-chat-scraper': {
+      id: {
+        category: 'Skripsi • Extension',
+        role: 'Developer / Full-Stack',
+        summary: 'Sistem otomatisasi untuk mengambil data live chat dari platform streaming secara real-time, guna pengumpulan dan analisis data digital.',
+        challenge: 'Live chat bergerak cepat dan terus bertambah, sementara data harus direkam tanpa mengganggu performa halaman streaming.',
+        approach: 'Ekstensi browser memantau aliran chat, mencatat pesan beserta metadatanya, lalu meneruskannya ke panel monitoring untuk diolah.',
+        result: 'Panel ekstensi menampilkan total pesan dan durasi sesi secara langsung, dengan kontrol untuk memulai scraping penuh maupun parsial.',
+        tags: ['Browser Extension', 'Real-time Scraping', 'Automation Tool', 'Data Collection'],
+      },
+      en: {
+        category: 'Thesis • Extension',
+        role: 'Developer / Full-Stack',
+        summary: 'An automation system that captures live chat data from streaming platforms in real time for digital data collection and analysis.',
+        challenge: 'Live chat moves fast and keeps growing, while the data has to be captured without slowing down the streaming page itself.',
+        approach: 'A browser extension watches the chat stream, records messages with their metadata, and forwards them to a monitoring panel for processing.',
+        result: 'The extension panel shows total messages and session duration live, with controls to start either a full or partial scrape.',
+        tags: ['Browser Extension', 'Real-time Scraping', 'Automation Tool', 'Data Collection'],
+      },
+    },
+    'abusive-comment-detection': {
+      id: {
+        category: 'Skripsi • AI & NLP',
+        role: 'Machine Learning / Backend Developer',
+        summary: 'Sistem klasifikasi dan deteksi komentar abusif/toksik dengan pendekatan Natural Language Processing (NLP) untuk otomatisasi moderasi konten teks.',
+        challenge: 'Volume komentar yang tinggi membuat moderasi manual lambat dan tidak konsisten, terutama pada percakapan langsung.',
+        approach: 'Pipeline NLP melakukan praproses teks, lalu model klasifikasi menandai komentar yang terindikasi abusif sebelum disajikan di dashboard.',
+        result: 'Komentar terklasifikasi tampil pada dashboard pemantauan real-time sehingga moderator dapat menindaklanjuti lebih cepat.',
+        tags: ['Machine Learning', 'NLP (Natural Language)', 'Python', 'Text Classification'],
+      },
+      en: {
+        category: 'Thesis • AI & NLP',
+        role: 'Machine Learning / Backend Developer',
+        summary: 'A classification and detection system for abusive or toxic comments using Natural Language Processing (NLP) to automate text content moderation.',
+        challenge: 'High comment volume makes manual moderation slow and inconsistent, especially in live conversations.',
+        approach: 'An NLP pipeline preprocesses the text, then a classification model flags comments that look abusive before they reach the dashboard.',
+        result: 'Classified comments appear on a real-time monitoring dashboard so moderators can act on them faster.',
+        tags: ['Machine Learning', 'NLP (Natural Language)', 'Python', 'Text Classification'],
+      },
+    },
+    'masagi-energi-hijau': {
+      id: {
+        category: 'Company Profile & Sales',
+        role: 'Web Developer Intern',
+        summary: 'Website company profile PT Masagi Energi Hijau yang memuat profil perusahaan, penjualan online (kelapa & mesin), manajemen limbah, serta unggah jurnal riset.',
+        challenge: 'Informasi perusahaan, katalog produk, program limbah, dan publikasi riset tersebar dan belum punya satu kanal digital yang utuh.',
+        approach: 'Membangun situs terpadu dengan halaman profil, modul e-commerce untuk kelapa dan mesin, bagian manajemen limbah, serta fitur unggah jurnal.',
+        result: 'Seluruh informasi dan kanal penjualan perusahaan terpusat dalam satu situs yang dapat diperbarui sendiri oleh tim.',
+        tags: ['HTML5 & CSS3', 'JavaScript', 'PHP', 'E-Commerce System'],
+      },
+      en: {
+        category: 'Company Profile & Sales',
+        role: 'Web Developer Intern',
+        summary: 'A company profile website for PT Masagi Energi Hijau covering the company profile, online sales (coconut & machinery), waste management, and research journal uploads.',
+        challenge: 'Company information, the product catalogue, the waste programme, and research publications were scattered with no single digital home.',
+        approach: 'Built one integrated site with a profile section, an e-commerce module for coconut and machinery, a waste-management section, and a journal upload feature.',
+        result: 'All company information and sales channels now live in a single site the team can update on its own.',
+        tags: ['HTML5 & CSS3', 'JavaScript', 'PHP', 'E-Commerce System'],
+      },
+    },
+    'sineflix': {
+      id: {
+        category: 'Interactive Media',
+        role: 'Full-Stack Developer',
+        summary: 'Website profil film interaktif dengan katalog film, pemutaran trailer, sistem rating, dan kolom ulasan pengguna.',
+        challenge: 'Katalog film perlu terasa hidup dan mudah dijelajahi tanpa membuat halaman berat saat memuat banyak poster dan trailer.',
+        approach: 'Membangun antarmuka katalog dengan pemuatan bertahap, pemutar trailer, serta penyimpanan rating dan ulasan pengguna.',
+        result: 'Pengunjung dapat menelusuri katalog, menonton trailer, dan meninggalkan rating maupun ulasan dalam satu alur.',
+        tags: ['JavaScript', 'Full-Stack Web', 'Tailwind CSS', 'Movie API'],
+      },
+      en: {
+        category: 'Interactive Media',
+        role: 'Full-Stack Developer',
+        summary: 'An interactive film profile website with a movie catalogue, trailer playback, a rating system, and user reviews.',
+        challenge: 'The catalogue had to feel alive and easy to browse without becoming heavy when loading many posters and trailers.',
+        approach: 'Built a catalogue interface with incremental loading, a trailer player, and storage for user ratings and reviews.',
+        result: 'Visitors can browse the catalogue, watch trailers, and leave ratings and reviews in a single flow.',
+        tags: ['JavaScript', 'Full-Stack Web', 'Tailwind CSS', 'Movie API'],
+      },
+    },
+    'digestify': {
+      id: {
+        category: 'AR Game & Edu',
+        role: 'Content Developer, PR & Tester',
+        summary: 'Game edukasi berbasis Augmented Reality (AR) untuk membantu siswa sekolah dasar mempelajari sistem pencernaan manusia secara interaktif.',
+        challenge: 'Materi sistem pencernaan mudah terasa abstrak bagi siswa SD, sehingga dibutuhkan media yang bisa dilihat dan dimainkan langsung.',
+        approach: 'Mengemas materi menjadi alur permainan AR, menyusun konten edukasi, lalu menguji fungsionalitas dan alur belajar bersama tim.',
+        result: 'Siswa dapat mengenal organ pencernaan lewat objek AR dan permainan, dengan konten yang sudah melalui pengujian internal.',
+        tags: ['Augmented Reality (AR)', 'Unity', 'QA Testing', 'Content Strategy'],
+      },
+      en: {
+        category: 'AR Game & Edu',
+        role: 'Content Developer, PR & Tester',
+        summary: 'An Augmented Reality (AR) educational game that helps primary school children learn the human digestive system interactively.',
+        challenge: 'Digestive-system material is abstract for primary students, so it needed a medium they could see and play with directly.',
+        approach: 'Turned the material into an AR gameplay flow, wrote the educational content, then tested functionality and the learning flow with the team.',
+        result: 'Students explore digestive organs through AR objects and gameplay, with content that passed internal testing.',
+        tags: ['Augmented Reality (AR)', 'Unity', 'QA Testing', 'Content Strategy'],
+      },
+    },
+    'ksr-profile': {
+      id: {
+        category: 'Humanitarian & Non-Profit',
+        role: 'Full-Stack Developer and Testing',
+        summary: 'Profil web dinamis untuk KSR yang berfokus pada misi organisasi, pembaruan berita, manajemen donasi, serta panduan prosedur darurat pertolongan pertama.',
+        challenge: 'Organisasi relawan butuh kanal informasi yang cepat diperbarui dan aman untuk menerima donasi, sekaligus mudah dipakai pengurus non-teknis.',
+        approach: 'Membangun profil web dinamis dengan modul berita, alur donasi, dan halaman SOP pertolongan pertama, lalu menguji alur utamanya.',
+        result: 'Pengurus dapat memperbarui berita dan informasi donasi sendiri, sementara pengunjung mendapat panduan pertolongan pertama yang ringkas.',
+        tags: ['Full-Stack Web', 'Software Testing', 'Donation Management', 'First Aid SOP'],
+      },
+      en: {
+        category: 'Humanitarian & Non-Profit',
+        role: 'Full-Stack Developer and Testing',
+        summary: 'A dynamic web profile for KSR covering the organisation\u2019s mission, news updates, donation management, and first-aid emergency guidance.',
+        challenge: 'A volunteer organisation needs an information channel that is quick to update and safe for donations, yet easy for non-technical officers to run.',
+        approach: 'Built a dynamic profile with a news module, a donation flow, and a first-aid SOP page, then tested the main user journeys.',
+        result: 'Officers can update news and donation information themselves, while visitors get concise first-aid guidance.',
+        tags: ['Full-Stack Web', 'Software Testing', 'Donation Management', 'First Aid SOP'],
+      },
+    },
+    'pln-up2d': {
+      id: {
+        category: 'Enterprise Web App',
+        role: 'Developer / System Management',
+        summary: 'Aplikasi web terpusat untuk mendigitalisasi dan menyederhanakan manajemen data kendaraan serta peralatan operasional PLN.',
+        challenge: 'Pencatatan kendaraan dan peralatan masih tersebar, sehingga sulit ditelusuri dan rawan data ganda.',
+        approach: 'Membangun basis data terpusat dengan antarmuka CRUD, pencarian, dan pengelompokan aset berdasarkan unit operasional.',
+        result: 'Data kendaraan dan peralatan tercatat pada satu sistem, memudahkan penelusuran dan pembaruan oleh tim operasional.',
+        tags: ['PHP', 'MySQL', 'Enterprise System', 'Data Management'],
+      },
+      en: {
+        category: 'Enterprise Web App',
+        role: 'Developer / System Management',
+        summary: 'A centralised web application that digitises and simplifies vehicle and operational equipment data management at PLN.',
+        challenge: 'Vehicle and equipment records were scattered, hard to trace, and prone to duplication.',
+        approach: 'Built a central database with a CRUD interface, search, and asset grouping by operational unit.',
+        result: 'Vehicle and equipment data now lives in one system, making it easier for the operations team to trace and update records.',
+        tags: ['PHP', 'MySQL', 'Enterprise System', 'Data Management'],
+      },
     },
   };
 
@@ -472,6 +696,13 @@
 
   let current = 'id';
 
+  // ---------------------------------------------------------------------------
+  // Contact number — one place to change it.
+  // `waMeHost` uses the international format without "+" (required by wa.me).
+  // ---------------------------------------------------------------------------
+  const WA_ME_HOST = 'wa.me/6281336096291';
+  const PHONE_DISPLAY = '+62 813-3609-6291';
+
   function t(key, fallback) {
     const value = dict[current] && dict[current][key];
     if (value !== undefined) return value;
@@ -606,11 +837,10 @@
     });
   }
 
-  function applyDocsTitles() {
-    const label = dict[current]['docs.itemTitle'];
-    document.querySelectorAll('#documentation .doc-gallery-item').forEach((item, index) => {
-      item.setAttribute('data-lightbox-title', `${label} ${index + 1}`);
-    });
+  // The documentation gallery is rendered by script.js from its own data array,
+  // so switching language re-renders it instead of patching titles one by one.
+  function applyDocsGallery() {
+    if (typeof window.__renderDocs === 'function') window.__renderDocs();
   }
 
   function applyCertTabs() {
@@ -631,10 +861,20 @@
     const message = current === 'en'
       ? 'Hi Rafa, I came across your portfolio and would like to talk.'
       : 'Halo Rafa, saya melihat portofolio Anda dan ingin berdiskusi.';
-    const url = `https://wa.me/6289650272508?text=${encodeURIComponent(message)}`;
-    document.querySelectorAll('a[href*="wa.me/6289650272508"]').forEach((a) => {
+    // Single source of truth for the WhatsApp number (international format, no "+").
+    // Selector stays generic so changing the number above is enough.
+    const url = `https://${WA_ME_HOST}?text=${encodeURIComponent(message)}`;
+    document.querySelectorAll('a[href*="wa.me/"]').forEach((a) => {
       a.setAttribute('href', url);
     });
+
+    // Keep the visible phone label in sync with the link target
+    document.querySelectorAll('[data-phone-label]').forEach((el) => {
+      el.textContent = PHONE_DISPLAY;
+    });
+
+    // Expose the number so other scripts (contact fallback) reuse the same value
+    window.__PORTFOLIO_WA_NUMBER = WA_ME_HOST.replace('wa.me/', '');
   }
 
   function apply(lang) {
@@ -647,12 +887,13 @@
     applyStaticText();
     applyProjects();
     applyExperience();
-    applyDocsTitles();
+    applyDocsGallery();
     applyCertTabs();
     applyWhatsApp();
     applyMeta();
 
     if (typeof window.__rerenderCerts === 'function') window.__rerenderCerts();
+    if (typeof window.__refreshProjectModal === 'function') window.__refreshProjectModal();
   }
 
   function initialLanguage() {
@@ -672,6 +913,11 @@
     t,
     get current() { return current; },
     dict,
+    getProjectDetail(id) {
+      const entry = projectDetails[id];
+      if (!entry) return null;
+      return entry[current] || entry.id;
+    },
   };
 
   // Apply immediately so there is no flash of the wrong language.

@@ -26,14 +26,14 @@
       "name": "Rafa Gyiza Rashieka",
       "jobTitle": "QA Tester & Full-Stack Developer",
       "email": "mailto:rafarashieka@gmail.com",
-      "telephone": "+6289650272508",
+      "telephone": "+6281336096291",
       "address": { "@type": "PostalAddress", "addressLocality": "Bandung", "addressCountry": "ID" },
       "alumniOf": "Universitas Pendidikan Indonesia",
       "sameAs": [
         "https://www.linkedin.com/in/rafa-rashieka",
         "https://github.com/rafagyizarashieka",
         "https://instagram.com/rafargr_",
-        "https://wa.me/6289650272508"
+        "https://wa.me/6281336096291"
       ]
     }
   </script>
@@ -125,6 +125,11 @@
 
   <!-- External Custom Stylesheet -->
   <link rel="stylesheet" href="style.css">
+
+  <!-- Hero portrait is the LCP element: fetch it as early as possible -->
+  <link rel="preload" as="image" href="assets/optimized/foto-pribadi/portrait-960.webp"
+    imagesrcset="assets/optimized/foto-pribadi/portrait-640.webp 640w, assets/optimized/foto-pribadi/portrait-960.webp 960w"
+    imagesizes="(max-width: 640px) 304px, (max-width: 1024px) 336px, 464px">
 </head>
 
 <body
@@ -192,6 +197,19 @@
 
         <!-- Right Actions -->
         <div class="flex items-center gap-2.5">
+
+          <!-- Command palette trigger -->
+          <button type="button" id="cmd-open-btn" data-cmd-open aria-label="Buka pencarian cepat"
+            data-i18n-aria="a11y.search"
+            class="nav-icon-btn hidden h-10 items-center gap-2 rounded-full border px-3 text-[11px] font-semibold sm:inline-flex">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" stroke-width="2"></circle>
+              <path stroke-linecap="round" stroke-width="2" d="m20 20-3.5-3.5"></path>
+            </svg>
+            <span class="cmd-kbd-group flex items-center gap-0.5">
+              <kbd class="cmd-kbd">Ctrl</kbd><kbd class="cmd-kbd">K</kbd>
+            </span>
+          </button>
 
           <!-- Language Switch -->
           <div class="lang-switch lang-switch--desktop" role="group" aria-label="Language / Bahasa" data-i18n-aria="nav.language">
@@ -301,10 +319,13 @@
               <span data-i18n="hero.badge">Siap Berkontribusi di Dunia Profesional</span>
             </div>
 
-            <!-- Main Heading -->
-            <h1 class="mt-7 font-display text-[2.6rem] font-extrabold leading-[1.04] sm:text-6xl lg:text-[4.1rem]">
-              <span data-anim class="anim-up block text-white" style="--d: 0.14s">Rafa Gyiza</span>
-              <span data-anim class="anim-up block text-gradient-copper" style="--d: 0.22s">Rashieka</span>
+            <!-- Main Heading — each word is wrapped for a staggered mask reveal.
+                 The sr-only span keeps the full sentence for screen readers & SEO. -->
+            <h1 class="mt-7 font-display text-[2.6rem] font-extrabold leading-[1.04] sm:text-6xl lg:text-[4.1rem]"
+              data-hero-reveal>
+              <span class="sr-only">Rafa Gyiza Rashieka</span>
+              <span aria-hidden="true" class="block text-white" data-reveal-line>Rafa Gyiza</span>
+              <span aria-hidden="true" class="block text-gradient-copper" data-reveal-line>Rashieka</span>
             </h1>
 
             <!-- Sub-header -->
@@ -328,7 +349,7 @@
             <div class="anim-up mt-9 flex flex-wrap items-center justify-center gap-3 md:justify-start"
               style="--d: 0.46s">
               <a href="assets/portofolio-cv/CV_ATS_RAFA GYIZA RASHIEKA.pdf" download="CV_ATS_RAFA GYIZA RASHIEKA.pdf"
-                target="_blank" class="btn-copper">
+                target="_blank" class="btn-copper magnetic-btn">
                 <span data-i18n="hero.downloadCv">Download CV</span>
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -336,8 +357,8 @@
                 </svg>
               </a>
 
-              <a href="https://wa.me/6289650272508?text=Halo%20Rafa%2C%20saya%20melihat%20portofolio%20Anda%20dan%20ingin%20berdiskusi."
-                target="_blank" rel="noopener noreferrer" class="btn-outline group">
+              <a href="https://wa.me/6281336096291?text=Halo%20Rafa%2C%20saya%20melihat%20portofolio%20Anda%20dan%20ingin%20berdiskusi."
+                target="_blank" rel="noopener noreferrer" class="btn-outline group magnetic-btn">
                 <svg class="w-4 h-4 text-[#4ade80] transition-transform duration-300 group-hover:scale-110"
                   fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path
@@ -358,6 +379,29 @@
               </a>
             </div>
 
+            <!-- Live local time (WIB) + availability indicator -->
+            <div
+              class="anim-up mt-7 inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 rounded-full border border-white/12 bg-white/5 px-4 py-2 text-[11px] font-medium text-white/70 backdrop-blur md:justify-start"
+              style="--d: 0.5s">
+              <span class="inline-flex items-center gap-2">
+                <span class="relative flex h-2 w-2">
+                  <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70"></span>
+                  <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400"></span>
+                </span>
+                <span data-i18n="hero.available">Tersedia untuk peluang baru</span>
+              </span>
+              <span class="hidden h-3 w-px bg-white/20 sm:inline-block"></span>
+              <span class="inline-flex items-center gap-1.5 tabular-nums">
+                <svg class="h-3.5 w-3.5 text-copper-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                  aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" stroke-width="2"></circle>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 7v5l3 2"></path>
+                </svg>
+                <span id="hero-local-time" data-i18n-aria="a11y.localTime" aria-label="Waktu lokal Bandung">--:--:--</span>
+                <span id="hero-local-zone" class="text-[10px] font-semibold uppercase tracking-wider text-copper-400">WIB</span>
+              </span>
+            </div>
+
             <!-- Contact Meta -->
             <div
               class="anim-up mt-9 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-xs text-white/60 md:justify-start"
@@ -372,14 +416,14 @@
                 <span>rafarashieka@gmail.com</span>
               </a>
               <span class="hidden h-3 w-px bg-white/20 sm:inline-block"></span>
-              <a href="https://wa.me/6289650272508" target="_blank" rel="noopener noreferrer"
+              <a href="https://wa.me/6281336096291" target="_blank" rel="noopener noreferrer"
                 class="inline-flex items-center gap-2 transition-colors hover:text-copper-300">
                 <svg class="h-3.5 w-3.5 text-copper-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                     d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z">
                   </path>
                 </svg>
-                <span>+62 896-5027-2508</span>
+                <span data-phone-label>+62 813-3609-6291</span>
               </a>
               <span class="hidden h-3 w-px bg-white/20 sm:inline-block"></span>
               <span class="inline-flex items-center gap-2">
@@ -399,7 +443,10 @@
           <div class="relative mx-auto w-full max-w-[19rem] pb-12 sm:max-w-[21rem] md:max-w-none lg:mx-0 lg:max-w-none">
             <div class="float-slow">
             <div class="portrait-frame relative" data-parallax>
-              <img src="assets/foto-pribadi/Foto1.jpeg" alt="Foto profil Rafa Gyiza Rashieka"
+              <img src="assets/optimized/foto-pribadi/portrait-960.webp"
+                srcset="assets/optimized/foto-pribadi/portrait-640.webp 640w, assets/optimized/foto-pribadi/portrait-960.webp 960w"
+                sizes="(max-width: 640px) 304px, (max-width: 1024px) 336px, 464px" width="899" height="887"
+                alt="Foto profil Rafa Gyiza Rashieka" fetchpriority="high" decoding="async"
                 class="h-[24rem] w-full max-w-full object-cover object-top sm:h-[27rem] md:h-[26rem] lg:h-[29rem]">
               <div
                 class="pointer-events-none absolute -bottom-3 -right-3 h-24 w-24 rounded-br-[1.75rem] border-b-2 border-r-2 border-copper-500/60">
@@ -937,26 +984,50 @@
           </p>
         </div>
 
-        <!-- Project Cards Grid (Responsive 1 / 2 / 3 Columns - Clean Minimalist Cards) -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 mt-12">
+        <!-- Project Category Filter -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-2.5 mt-8" id="project-filter-tabs">
+          <button type="button" data-project-filter="all"
+            class="proj-tab-btn active px-4 py-2 rounded-full text-xs font-semibold transition-all duration-200 border bg-copper-500 text-petrol-night border-copper-500 shadow-sm">
+            <span data-i18n="projects.filter.all">Semua</span>
+            <span class="proj-tab-count">7</span>
+          </button>
+          <button type="button" data-project-filter="thesis"
+            class="proj-tab-btn px-4 py-2 rounded-full text-xs font-semibold transition-all duration-200 border bg-white/70 dark:bg-neutral-900/60 text-neutral-700 dark:text-neutral-300 border-neutral-200/80 dark:border-neutral-700 hover:border-copper-500/50">
+            <span data-i18n="projects.filter.thesis">Skripsi &amp; Riset</span>
+            <span class="proj-tab-count">2</span>
+          </button>
+          <button type="button" data-project-filter="web"
+            class="proj-tab-btn px-4 py-2 rounded-full text-xs font-semibold transition-all duration-200 border bg-white/70 dark:bg-neutral-900/60 text-neutral-700 dark:text-neutral-300 border-neutral-200/80 dark:border-neutral-700 hover:border-copper-500/50">
+            <span data-i18n="projects.filter.web">Web &amp; Enterprise</span>
+            <span class="proj-tab-count">4</span>
+          </button>
+          <button type="button" data-project-filter="game"
+            class="proj-tab-btn px-4 py-2 rounded-full text-xs font-semibold transition-all duration-200 border bg-white/70 dark:bg-neutral-900/60 text-neutral-700 dark:text-neutral-300 border-neutral-200/80 dark:border-neutral-700 hover:border-copper-500/50">
+            <span data-i18n="projects.filter.game">Game &amp; Edukasi</span>
+            <span class="proj-tab-count">1</span>
+          </button>
+        </div>
+
+        <div id="project-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 mt-8">
 
           <!-- ----------------------------------------------------------------- -->
           <!-- Project 1: Live Chat Scraper (Proyek Skripsi Ekstensi)            -->
           <!-- ----------------------------------------------------------------- -->
           <div
-            class="project-card tilt group flex flex-col justify-between p-6 sm:p-7 rounded-2xl bg-white/70 dark:bg-neutral-900/60 border border-neutral-200/80 dark:border-neutral-800 hover:border-copper-500/50 dark:hover:border-copper-500/50 shadow-sm">
-            <div class="space-y-4">
+            class="project-card tilt group flex flex-col justify-between rounded-2xl bg-white/70 dark:bg-neutral-900/60 border border-neutral-200/80 dark:border-neutral-800 hover:border-copper-500/50 dark:hover:border-copper-500/50 shadow-sm overflow-hidden"
+            data-project-id="live-chat-scraper" data-project-category="thesis">
+            <div class="flex flex-1 flex-col justify-between p-6 sm:p-7">
+              <div class="space-y-4">
 
-
-              <!-- Header: Icon & Category -->
-              <div class="flex items-center justify-between gap-3">
-                <div
-                  class="w-10 h-10 rounded-xl bg-copper-500/10 dark:bg-copper-500/15 flex items-center justify-center text-copper-700 dark:text-copper-400 flex-shrink-0 group-hover:scale-110 transition-transform">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                      d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-                  </svg>
-                </div>
+                <!-- Header: Icon & Category -->
+                <div class="flex items-center justify-between gap-3">
+                  <div
+                    class="w-10 h-10 rounded-xl bg-copper-500/10 dark:bg-copper-500/15 flex items-center justify-center text-copper-700 dark:text-copper-400 flex-shrink-0 group-hover:scale-110 transition-transform">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                    </svg>
+                  </div>
                 <span
                   class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-neutral-100 dark:bg-neutral-800/80 text-neutral-600 dark:text-neutral-400 border border-neutral-200/80 dark:border-neutral-700/60">
                   Skripsi • Extension
@@ -1002,26 +1073,37 @@
                 Data Collection
               </span>
             </div>
+            <!-- Case Study CTA -->
+            <button type="button" data-project-open="live-chat-scraper"
+              class="project-cta mt-5 inline-flex w-full items-center justify-between gap-2 rounded-xl border border-copper-500/30 bg-copper-500/[0.06] px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.12em] text-copper-700 transition-colors duration-300 hover:border-copper-500/60 hover:bg-copper-500/10 dark:text-copper-300">
+              <span data-i18n="projects.caseStudy">Studi Kasus</span>
+              <svg class="project-cta-arrow h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 12h14M12 5l7 7-7 7"></path>
+              </svg>
+            </button>
+            </div>
           </div>
 
           <!-- ----------------------------------------------------------------- -->
           <!-- Project 2: Abusive Comment Detection (Proyek Skripsi Ekstensi)     -->
           <!-- ----------------------------------------------------------------- -->
           <div
-            class="project-card tilt group flex flex-col justify-between p-6 sm:p-7 rounded-2xl bg-white/70 dark:bg-neutral-900/60 border border-neutral-200/80 dark:border-neutral-800 hover:border-copper-500/50 dark:hover:border-copper-500/50 shadow-sm">
-            <div class="space-y-4">
+            class="project-card tilt group flex flex-col justify-between rounded-2xl bg-white/70 dark:bg-neutral-900/60 border border-neutral-200/80 dark:border-neutral-800 hover:border-copper-500/50 dark:hover:border-copper-500/50 shadow-sm overflow-hidden"
+            data-project-id="abusive-comment-detection" data-project-category="thesis">
+            <div class="flex flex-1 flex-col justify-between p-6 sm:p-7">
+              <div class="space-y-4">
 
+                <!-- Header: Icon & Category -->
+                <div class="flex items-center justify-between gap-3">
+                  <div
+                    class="w-10 h-10 rounded-xl bg-copper-500/10 dark:bg-copper-500/15 flex items-center justify-center text-copper-700 dark:text-copper-400 flex-shrink-0 group-hover:scale-110 transition-transform">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z">
+                      </path>
+                    </svg>
+                  </div>
 
-              <!-- Header: Icon & Category -->
-              <div class="flex items-center justify-between gap-3">
-                <div
-                  class="w-10 h-10 rounded-xl bg-copper-500/10 dark:bg-copper-500/15 flex items-center justify-center text-copper-700 dark:text-copper-400 flex-shrink-0 group-hover:scale-110 transition-transform">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                      d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z">
-                    </path>
-                  </svg>
-                </div>
                 <span
                   class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-neutral-100 dark:bg-neutral-800/80 text-neutral-600 dark:text-neutral-400 border border-neutral-200/80 dark:border-neutral-700/60">
                   Skripsi • AI & NLP
@@ -1067,26 +1149,37 @@
                 Text Classification
               </span>
             </div>
+            <!-- Case Study CTA -->
+            <button type="button" data-project-open="abusive-comment-detection"
+              class="project-cta mt-5 inline-flex w-full items-center justify-between gap-2 rounded-xl border border-copper-500/30 bg-copper-500/[0.06] px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.12em] text-copper-700 transition-colors duration-300 hover:border-copper-500/60 hover:bg-copper-500/10 dark:text-copper-300">
+              <span data-i18n="projects.caseStudy">Studi Kasus</span>
+              <svg class="project-cta-arrow h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 12h14M12 5l7 7-7 7"></path>
+              </svg>
+            </button>
+            </div>
           </div>
 
           <!-- ----------------------------------------------------------------- -->
           <!-- Project 3: Web Profile for PT Masagi Energi Hijau                 -->
           <!-- ----------------------------------------------------------------- -->
           <div
-            class="project-card tilt group flex flex-col justify-between p-6 sm:p-7 rounded-2xl bg-white/70 dark:bg-neutral-900/60 border border-neutral-200/80 dark:border-neutral-800 hover:border-copper-500/50 dark:hover:border-copper-500/50 shadow-sm">
-            <div class="space-y-4">
+            class="project-card tilt group flex flex-col justify-between rounded-2xl bg-white/70 dark:bg-neutral-900/60 border border-neutral-200/80 dark:border-neutral-800 hover:border-copper-500/50 dark:hover:border-copper-500/50 shadow-sm overflow-hidden"
+            data-project-id="masagi-energi-hijau" data-project-category="web">
+            <div class="flex flex-1 flex-col justify-between p-6 sm:p-7">
+              <div class="space-y-4">
 
+                <!-- Header: Icon & Category -->
+                <div class="flex items-center justify-between gap-3">
+                  <div
+                    class="w-10 h-10 rounded-xl bg-copper-500/10 dark:bg-copper-500/15 flex items-center justify-center text-copper-700 dark:text-copper-400 flex-shrink-0 group-hover:scale-110 transition-transform">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z">
+                      </path>
+                    </svg>
+                  </div>
 
-              <!-- Header: Icon & Category -->
-              <div class="flex items-center justify-between gap-3">
-                <div
-                  class="w-10 h-10 rounded-xl bg-copper-500/10 dark:bg-copper-500/15 flex items-center justify-center text-copper-700 dark:text-copper-400 flex-shrink-0 group-hover:scale-110 transition-transform">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                      d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z">
-                    </path>
-                  </svg>
-                </div>
                 <span
                   class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-neutral-100 dark:bg-neutral-800/80 text-neutral-600 dark:text-neutral-400 border border-neutral-200/80 dark:border-neutral-700/60">
                   Company Profile & Sales
@@ -1133,23 +1226,33 @@
                 E-Commerce System
               </span>
             </div>
+            <!-- Case Study CTA -->
+            <button type="button" data-project-open="masagi-energi-hijau"
+              class="project-cta mt-5 inline-flex w-full items-center justify-between gap-2 rounded-xl border border-copper-500/30 bg-copper-500/[0.06] px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.12em] text-copper-700 transition-colors duration-300 hover:border-copper-500/60 hover:bg-copper-500/10 dark:text-copper-300">
+              <span data-i18n="projects.caseStudy">Studi Kasus</span>
+              <svg class="project-cta-arrow h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 12h14M12 5l7 7-7 7"></path>
+              </svg>
+            </button>
+            </div>
           </div>
 
           <!-- ----------------------------------------------------------------- -->
           <!-- Project 4: SineFlix Film Profile Website                          -->
           <!-- ----------------------------------------------------------------- -->
           <div
-            class="project-card tilt group flex flex-col justify-between p-6 sm:p-7 rounded-2xl bg-white/70 dark:bg-neutral-900/60 border border-neutral-200/80 dark:border-neutral-800 hover:border-copper-500/50 dark:hover:border-copper-500/50 shadow-sm">
-            <div class="space-y-4">
+            class="project-card tilt group flex flex-col justify-between rounded-2xl bg-white/70 dark:bg-neutral-900/60 border border-neutral-200/80 dark:border-neutral-800 hover:border-copper-500/50 dark:hover:border-copper-500/50 shadow-sm overflow-hidden"
+            data-project-id="sineflix" data-project-category="web">
+            <div class="flex flex-1 flex-col justify-between p-6 sm:p-7">
+              <div class="space-y-4">
 
-
-              <!-- Header: Icon & Category -->
-              <div class="flex items-center justify-between gap-3">
-                <div
-                  class="w-10 h-10 rounded-xl bg-copper-500/10 dark:bg-copper-500/15 flex items-center justify-center text-copper-700 dark:text-copper-400 flex-shrink-0 group-hover:scale-110 transition-transform">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                      d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z">
+                <!-- Header: Icon & Category -->
+                <div class="flex items-center justify-between gap-3">
+                  <div
+                    class="w-10 h-10 rounded-xl bg-copper-500/10 dark:bg-copper-500/15 flex items-center justify-center text-copper-700 dark:text-copper-400 flex-shrink-0 group-hover:scale-110 transition-transform">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z">
                     </path>
                   </svg>
                 </div>
@@ -1198,24 +1301,34 @@
                 Movie API
               </span>
             </div>
+            <!-- Case Study CTA -->
+            <button type="button" data-project-open="sineflix"
+              class="project-cta mt-5 inline-flex w-full items-center justify-between gap-2 rounded-xl border border-copper-500/30 bg-copper-500/[0.06] px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.12em] text-copper-700 transition-colors duration-300 hover:border-copper-500/60 hover:bg-copper-500/10 dark:text-copper-300">
+              <span data-i18n="projects.caseStudy">Studi Kasus</span>
+              <svg class="project-cta-arrow h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 12h14M12 5l7 7-7 7"></path>
+              </svg>
+            </button>
+            </div>
           </div>
 
           <!-- ----------------------------------------------------------------- -->
           <!-- Project 5: Digestify - AR Educational Game                        -->
           <!-- ----------------------------------------------------------------- -->
           <div
-            class="project-card tilt group flex flex-col justify-between p-6 sm:p-7 rounded-2xl bg-white/70 dark:bg-neutral-900/60 border border-neutral-200/80 dark:border-neutral-800 hover:border-copper-500/50 dark:hover:border-copper-500/50 shadow-sm">
-            <div class="space-y-4">
+            class="project-card tilt group flex flex-col justify-between rounded-2xl bg-white/70 dark:bg-neutral-900/60 border border-neutral-200/80 dark:border-neutral-800 hover:border-copper-500/50 dark:hover:border-copper-500/50 shadow-sm overflow-hidden"
+            data-project-id="digestify" data-project-category="game">
+            <div class="flex flex-1 flex-col justify-between p-6 sm:p-7">
+              <div class="space-y-4">
 
-
-              <!-- Header: Icon & Category -->
-              <div class="flex items-center justify-between gap-3">
-                <div
-                  class="w-10 h-10 rounded-xl bg-copper-500/10 dark:bg-copper-500/15 flex items-center justify-center text-copper-700 dark:text-copper-400 flex-shrink-0 group-hover:scale-110 transition-transform">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                      d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
-                  </svg>
+                <!-- Header: Icon & Category -->
+                <div class="flex items-center justify-between gap-3">
+                  <div
+                    class="w-10 h-10 rounded-xl bg-copper-500/10 dark:bg-copper-500/15 flex items-center justify-center text-copper-700 dark:text-copper-400 flex-shrink-0 group-hover:scale-110 transition-transform">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                    </svg>
                 </div>
                 <span
                   class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-neutral-100 dark:bg-neutral-800/80 text-neutral-600 dark:text-neutral-400 border border-neutral-200/80 dark:border-neutral-700/60">
@@ -1262,25 +1375,35 @@
                 Content Strategy
               </span>
             </div>
+            <!-- Case Study CTA -->
+            <button type="button" data-project-open="digestify"
+              class="project-cta mt-5 inline-flex w-full items-center justify-between gap-2 rounded-xl border border-copper-500/30 bg-copper-500/[0.06] px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.12em] text-copper-700 transition-colors duration-300 hover:border-copper-500/60 hover:bg-copper-500/10 dark:text-copper-300">
+              <span data-i18n="projects.caseStudy">Studi Kasus</span>
+              <svg class="project-cta-arrow h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 12h14M12 5l7 7-7 7"></path>
+              </svg>
+            </button>
+            </div>
           </div>
 
           <!-- ----------------------------------------------------------------- -->
           <!-- Project 6: Web Profile for KSR (Korps Sukarela)                   -->
           <!-- ----------------------------------------------------------------- -->
           <div
-            class="project-card tilt group flex flex-col justify-between p-6 sm:p-7 rounded-2xl bg-white/70 dark:bg-neutral-900/60 border border-neutral-200/80 dark:border-neutral-800 hover:border-copper-500/50 dark:hover:border-copper-500/50 shadow-sm">
-            <div class="space-y-4">
+            class="project-card tilt group flex flex-col justify-between rounded-2xl bg-white/70 dark:bg-neutral-900/60 border border-neutral-200/80 dark:border-neutral-800 hover:border-copper-500/50 dark:hover:border-copper-500/50 shadow-sm overflow-hidden"
+            data-project-id="ksr-profile" data-project-category="web">
+            <div class="flex flex-1 flex-col justify-between p-6 sm:p-7">
+              <div class="space-y-4">
 
-
-              <!-- Header: Icon & Category -->
-              <div class="flex items-center justify-between gap-3">
-                <div
-                  class="w-10 h-10 rounded-xl bg-copper-500/10 dark:bg-copper-500/15 flex items-center justify-center text-copper-700 dark:text-copper-400 flex-shrink-0 group-hover:scale-110 transition-transform">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                      d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z">
-                    </path>
-                  </svg>
+                <!-- Header: Icon & Category -->
+                <div class="flex items-center justify-between gap-3">
+                  <div
+                    class="w-10 h-10 rounded-xl bg-copper-500/10 dark:bg-copper-500/15 flex items-center justify-center text-copper-700 dark:text-copper-400 flex-shrink-0 group-hover:scale-110 transition-transform">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z">
+                      </path>
+                    </svg>
                 </div>
                 <span
                   class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-neutral-100 dark:bg-neutral-800/80 text-neutral-600 dark:text-neutral-400 border border-neutral-200/80 dark:border-neutral-700/60">
@@ -1327,26 +1450,36 @@
                 First Aid SOP
               </span>
             </div>
+            <!-- Case Study CTA -->
+            <button type="button" data-project-open="ksr-profile"
+              class="project-cta mt-5 inline-flex w-full items-center justify-between gap-2 rounded-xl border border-copper-500/30 bg-copper-500/[0.06] px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.12em] text-copper-700 transition-colors duration-300 hover:border-copper-500/60 hover:bg-copper-500/10 dark:text-copper-300">
+              <span data-i18n="projects.caseStudy">Studi Kasus</span>
+              <svg class="project-cta-arrow h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 12h14M12 5l7 7-7 7"></path>
+              </svg>
+            </button>
+            </div>
           </div>
 
           <!-- ----------------------------------------------------------------- -->
           <!-- Project 7: Centralized Vehicle & Equipment Data Management PLN UP2D -->
           <!-- ----------------------------------------------------------------- -->
           <div
-            class="project-card tilt group flex flex-col justify-between p-6 sm:p-7 rounded-2xl bg-white/70 dark:bg-neutral-900/60 border border-neutral-200/80 dark:border-neutral-800 hover:border-copper-500/50 dark:hover:border-copper-500/50 shadow-sm md:col-span-2 lg:col-span-1">
-            <div class="space-y-4">
+            class="project-card tilt group flex flex-col justify-between rounded-2xl bg-white/70 dark:bg-neutral-900/60 border border-neutral-200/80 dark:border-neutral-800 hover:border-copper-500/50 dark:hover:border-copper-500/50 shadow-sm overflow-hidden"
+            data-project-id="pln-up2d" data-project-category="web">
+            <div class="flex flex-1 flex-col justify-between p-6 sm:p-7">
+              <div class="space-y-4">
 
-
-              <!-- Header: Icon & Category -->
-              <div class="flex items-center justify-between gap-3">
-                <div
-                  class="w-10 h-10 rounded-xl bg-copper-500/10 dark:bg-copper-500/15 flex items-center justify-center text-copper-700 dark:text-copper-400 flex-shrink-0 group-hover:scale-110 transition-transform">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                      d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4">
-                    </path>
-                  </svg>
-                </div>
+                <!-- Header: Icon & Category -->
+                <div class="flex items-center justify-between gap-3">
+                  <div
+                    class="w-10 h-10 rounded-xl bg-copper-500/10 dark:bg-copper-500/15 flex items-center justify-center text-copper-700 dark:text-copper-400 flex-shrink-0 group-hover:scale-110 transition-transform">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4">
+                      </path>
+                    </svg>
+                  </div>
                 <span
                   class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-neutral-100 dark:bg-neutral-800/80 text-neutral-600 dark:text-neutral-400 border border-neutral-200/80 dark:border-neutral-700/60">
                   Enterprise Web App
@@ -1391,6 +1524,15 @@
                 class="px-2.5 py-1 rounded-md text-[11px] font-medium bg-neutral-100 dark:bg-neutral-800/80 text-neutral-700 dark:text-neutral-300 border border-neutral-200/80 dark:border-neutral-700/60">
                 Data Management
               </span>
+            </div>
+            <!-- Case Study CTA -->
+            <button type="button" data-project-open="pln-up2d"
+              class="project-cta mt-5 inline-flex w-full items-center justify-between gap-2 rounded-xl border border-copper-500/30 bg-copper-500/[0.06] px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.12em] text-copper-700 transition-colors duration-300 hover:border-copper-500/60 hover:bg-copper-500/10 dark:text-copper-300">
+              <span data-i18n="projects.caseStudy">Studi Kasus</span>
+              <svg class="project-cta-arrow h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 12h14M12 5l7 7-7 7"></path>
+              </svg>
+            </button>
             </div>
           </div>
 
@@ -2154,7 +2296,7 @@
     </section>
 
     <!-- ========================================================================= -->
-    <!-- 6. DOKUMENTASI KEGIATAN SECTION (Documentation Gallery • Pure Image Grid) -->
+    <!-- 6. DOKUMENTASI SECTION (Documentation Gallery • Activities + Projects)     -->
     <!-- ========================================================================= -->
     <section id="documentation"
       class="py-24 md:py-32 border-t border-line dark:border-neutral-800 relative">
@@ -2165,542 +2307,53 @@
           <div
             class="section-label inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-copper-700 dark:text-copper-300">
             <span class="w-1.5 h-1.5 rounded-full bg-copper-500"></span>
-            <span data-i18n="docs.label">Dokumentasi Kegiatan • Documentation Gallery</span>
+            <span data-i18n="docs.label">Dokumentasi &amp; Proyek • Documentation Gallery</span>
           </div>
 
           <h2
             class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-neutral-900 dark:text-white leading-tight"
             data-i18n="docs.title">
-            Rekam Jejak & Dokumentasi Visual Kegiatan
+            Rekam Jejak &amp; Dokumentasi Visual
           </h2>
           <p class="text-neutral-600 dark:text-neutral-400 text-sm sm:text-base max-w-2xl" data-i18n="docs.lead">
             Koleksi dokumentasi visual kegiatan riset dosen UPI, operasional magang industri di PT PLN UP2D,
-            kepemimpinan legislatif kampus, musyawarah mahasiswa, hingga pengabdian masyarakat.
+            kepemimpinan legislatif kampus, musyawarah mahasiswa, hingga pengabdian masyarakat — lengkap dengan
+            tangkapan layar proyek yang telah dikerjakan.
           </p>
         </div>
 
-        <!-- Pure Image Grid (Murni Kisi-kisi Foto Dokumentasi Tanpa Keterangan Teks) -->
-        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4.5 mt-10">
-          <!-- Documentation Image 1 -->
-          <div
-            class="doc-gallery-item relative aspect-[4/3] rounded-xl overflow-hidden border border-neutral-200/80 dark:border-neutral-800/80 bg-neutral-100 dark:bg-neutral-900 cursor-pointer group lightbox-trigger"
-            data-lightbox-src="assets/dokumentasi-kegiatan/WhatsApp Image 2026-11-04 at 00.17.11 (1).jpeg"
-            data-lightbox-title="Dokumentasi Kegiatan 1">
-            <img src="assets/dokumentasi-kegiatan/WhatsApp Image 2026-11-04 at 00.17.11 (1).jpeg"
-              alt="Dokumentasi Kegiatan Rafa Gyiza Rashieka"
-              class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
-              loading="lazy">
-            <div
-              class="absolute inset-0 bg-neutral-950/0 group-hover:bg-neutral-950/25 transition-colors duration-300 flex items-center justify-center pointer-events-none">
-              <span
-                class="opacity-0 group-hover:opacity-100 transition-all duration-300 p-2 sm:p-2.5 rounded-full bg-neutral-900/80 text-white backdrop-blur-md shadow-lg transform translate-y-2 group-hover:translate-y-0">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path>
-                </svg>
-              </span>
-            </div>
-          </div>
-          <!-- Documentation Image 2 -->
-          <div
-            class="doc-gallery-item relative aspect-[4/3] rounded-xl overflow-hidden border border-neutral-200/80 dark:border-neutral-800/80 bg-neutral-100 dark:bg-neutral-900 cursor-pointer group lightbox-trigger"
-            data-lightbox-src="assets/dokumentasi-kegiatan/WhatsApp Image 2026-11-04 at 00.17.11 (2).jpeg"
-            data-lightbox-title="Dokumentasi Kegiatan 2">
-            <img src="assets/dokumentasi-kegiatan/WhatsApp Image 2026-11-04 at 00.17.11 (2).jpeg"
-              alt="Dokumentasi Kegiatan Rafa Gyiza Rashieka"
-              class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
-              loading="lazy">
-            <div
-              class="absolute inset-0 bg-neutral-950/0 group-hover:bg-neutral-950/25 transition-colors duration-300 flex items-center justify-center pointer-events-none">
-              <span
-                class="opacity-0 group-hover:opacity-100 transition-all duration-300 p-2 sm:p-2.5 rounded-full bg-neutral-900/80 text-white backdrop-blur-md shadow-lg transform translate-y-2 group-hover:translate-y-0">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path>
-                </svg>
-              </span>
-            </div>
-          </div>
-          <!-- Documentation Image 3 -->
-          <div
-            class="doc-gallery-item relative aspect-[4/3] rounded-xl overflow-hidden border border-neutral-200/80 dark:border-neutral-800/80 bg-neutral-100 dark:bg-neutral-900 cursor-pointer group lightbox-trigger"
-            data-lightbox-src="assets/dokumentasi-kegiatan/WhatsApp Image 2026-11-04 at 00.17.11 (3).jpeg"
-            data-lightbox-title="Dokumentasi Kegiatan 3">
-            <img src="assets/dokumentasi-kegiatan/WhatsApp Image 2026-11-04 at 00.17.11 (3).jpeg"
-              alt="Dokumentasi Kegiatan Rafa Gyiza Rashieka"
-              class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
-              loading="lazy">
-            <div
-              class="absolute inset-0 bg-neutral-950/0 group-hover:bg-neutral-950/25 transition-colors duration-300 flex items-center justify-center pointer-events-none">
-              <span
-                class="opacity-0 group-hover:opacity-100 transition-all duration-300 p-2 sm:p-2.5 rounded-full bg-neutral-900/80 text-white backdrop-blur-md shadow-lg transform translate-y-2 group-hover:translate-y-0">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path>
-                </svg>
-              </span>
-            </div>
-          </div>
-          <!-- Documentation Image 4 -->
-          <div
-            class="doc-gallery-item relative aspect-[4/3] rounded-xl overflow-hidden border border-neutral-200/80 dark:border-neutral-800/80 bg-neutral-100 dark:bg-neutral-900 cursor-pointer group lightbox-trigger"
-            data-lightbox-src="assets/dokumentasi-kegiatan/WhatsApp Image 2026-11-04 at 00.17.11.jpeg"
-            data-lightbox-title="Dokumentasi Kegiatan 4">
-            <img src="assets/dokumentasi-kegiatan/WhatsApp Image 2026-11-04 at 00.17.11.jpeg"
-              alt="Dokumentasi Kegiatan Rafa Gyiza Rashieka"
-              class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
-              loading="lazy">
-            <div
-              class="absolute inset-0 bg-neutral-950/0 group-hover:bg-neutral-950/25 transition-colors duration-300 flex items-center justify-center pointer-events-none">
-              <span
-                class="opacity-0 group-hover:opacity-100 transition-all duration-300 p-2 sm:p-2.5 rounded-full bg-neutral-900/80 text-white backdrop-blur-md shadow-lg transform translate-y-2 group-hover:translate-y-0">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path>
-                </svg>
-              </span>
-            </div>
-          </div>
-          <!-- Documentation Image 5 -->
-          <div
-            class="doc-gallery-item relative aspect-[4/3] rounded-xl overflow-hidden border border-neutral-200/80 dark:border-neutral-800/80 bg-neutral-100 dark:bg-neutral-900 cursor-pointer group lightbox-trigger"
-            data-lightbox-src="assets/dokumentasi-kegiatan/WhatsApp Image 2026-11-04 at 00.17.13.jpeg"
-            data-lightbox-title="Dokumentasi Kegiatan 5">
-            <img src="assets/dokumentasi-kegiatan/WhatsApp Image 2026-11-04 at 00.17.13.jpeg"
-              alt="Dokumentasi Kegiatan Rafa Gyiza Rashieka"
-              class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
-              loading="lazy">
-            <div
-              class="absolute inset-0 bg-neutral-950/0 group-hover:bg-neutral-950/25 transition-colors duration-300 flex items-center justify-center pointer-events-none">
-              <span
-                class="opacity-0 group-hover:opacity-100 transition-all duration-300 p-2 sm:p-2.5 rounded-full bg-neutral-900/80 text-white backdrop-blur-md shadow-lg transform translate-y-2 group-hover:translate-y-0">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path>
-                </svg>
-              </span>
-            </div>
-          </div>
-          <!-- Documentation Image 6 -->
-          <div
-            class="doc-gallery-item relative aspect-[4/3] rounded-xl overflow-hidden border border-neutral-200/80 dark:border-neutral-800/80 bg-neutral-100 dark:bg-neutral-900 cursor-pointer group lightbox-trigger"
-            data-lightbox-src="assets/dokumentasi-kegiatan/WhatsApp Image 2026-11-04 at 00.17.14 (1).jpeg"
-            data-lightbox-title="Dokumentasi Kegiatan 6">
-            <img src="assets/dokumentasi-kegiatan/WhatsApp Image 2026-11-04 at 00.17.14 (1).jpeg"
-              alt="Dokumentasi Kegiatan Rafa Gyiza Rashieka"
-              class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
-              loading="lazy">
-            <div
-              class="absolute inset-0 bg-neutral-950/0 group-hover:bg-neutral-950/25 transition-colors duration-300 flex items-center justify-center pointer-events-none">
-              <span
-                class="opacity-0 group-hover:opacity-100 transition-all duration-300 p-2 sm:p-2.5 rounded-full bg-neutral-900/80 text-white backdrop-blur-md shadow-lg transform translate-y-2 group-hover:translate-y-0">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path>
-                </svg>
-              </span>
-            </div>
-          </div>
-          <!-- Documentation Image 7 -->
-          <div
-            class="doc-gallery-item relative aspect-[4/3] rounded-xl overflow-hidden border border-neutral-200/80 dark:border-neutral-800/80 bg-neutral-100 dark:bg-neutral-900 cursor-pointer group lightbox-trigger"
-            data-lightbox-src="assets/dokumentasi-kegiatan/WhatsApp Image 2026-11-04 at 00.17.14 (2).jpeg"
-            data-lightbox-title="Dokumentasi Kegiatan 7">
-            <img src="assets/dokumentasi-kegiatan/WhatsApp Image 2026-11-04 at 00.17.14 (2).jpeg"
-              alt="Dokumentasi Kegiatan Rafa Gyiza Rashieka"
-              class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
-              loading="lazy">
-            <div
-              class="absolute inset-0 bg-neutral-950/0 group-hover:bg-neutral-950/25 transition-colors duration-300 flex items-center justify-center pointer-events-none">
-              <span
-                class="opacity-0 group-hover:opacity-100 transition-all duration-300 p-2 sm:p-2.5 rounded-full bg-neutral-900/80 text-white backdrop-blur-md shadow-lg transform translate-y-2 group-hover:translate-y-0">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path>
-                </svg>
-              </span>
-            </div>
-          </div>
-          <!-- Documentation Image 8 -->
-          <div
-            class="doc-gallery-item relative aspect-[4/3] rounded-xl overflow-hidden border border-neutral-200/80 dark:border-neutral-800/80 bg-neutral-100 dark:bg-neutral-900 cursor-pointer group lightbox-trigger"
-            data-lightbox-src="assets/dokumentasi-kegiatan/WhatsApp Image 2026-11-04 at 00.17.14 (3).jpeg"
-            data-lightbox-title="Dokumentasi Kegiatan 8">
-            <img src="assets/dokumentasi-kegiatan/WhatsApp Image 2026-11-04 at 00.17.14 (3).jpeg"
-              alt="Dokumentasi Kegiatan Rafa Gyiza Rashieka"
-              class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
-              loading="lazy">
-            <div
-              class="absolute inset-0 bg-neutral-950/0 group-hover:bg-neutral-950/25 transition-colors duration-300 flex items-center justify-center pointer-events-none">
-              <span
-                class="opacity-0 group-hover:opacity-100 transition-all duration-300 p-2 sm:p-2.5 rounded-full bg-neutral-900/80 text-white backdrop-blur-md shadow-lg transform translate-y-2 group-hover:translate-y-0">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path>
-                </svg>
-              </span>
-            </div>
-          </div>
-          <!-- Documentation Image 9 -->
-          <div
-            class="doc-gallery-item relative aspect-[4/3] rounded-xl overflow-hidden border border-neutral-200/80 dark:border-neutral-800/80 bg-neutral-100 dark:bg-neutral-900 cursor-pointer group lightbox-trigger"
-            data-lightbox-src="assets/dokumentasi-kegiatan/WhatsApp Image 2026-11-04 at 00.17.14.jpeg"
-            data-lightbox-title="Dokumentasi Kegiatan 9">
-            <img src="assets/dokumentasi-kegiatan/WhatsApp Image 2026-11-04 at 00.17.14.jpeg"
-              alt="Dokumentasi Kegiatan Rafa Gyiza Rashieka"
-              class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
-              loading="lazy">
-            <div
-              class="absolute inset-0 bg-neutral-950/0 group-hover:bg-neutral-950/25 transition-colors duration-300 flex items-center justify-center pointer-events-none">
-              <span
-                class="opacity-0 group-hover:opacity-100 transition-all duration-300 p-2 sm:p-2.5 rounded-full bg-neutral-900/80 text-white backdrop-blur-md shadow-lg transform translate-y-2 group-hover:translate-y-0">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path>
-                </svg>
-              </span>
-            </div>
-          </div>
-          <!-- Documentation Image 10 -->
-          <div
-            class="doc-gallery-item relative aspect-[4/3] rounded-xl overflow-hidden border border-neutral-200/80 dark:border-neutral-800/80 bg-neutral-100 dark:bg-neutral-900 cursor-pointer group lightbox-trigger"
-            data-lightbox-src="assets/dokumentasi-kegiatan/WhatsApp Image 2026-11-04 at 00.17.16.jpeg"
-            data-lightbox-title="Dokumentasi Kegiatan 10">
-            <img src="assets/dokumentasi-kegiatan/WhatsApp Image 2026-11-04 at 00.17.16.jpeg"
-              alt="Dokumentasi Kegiatan Rafa Gyiza Rashieka"
-              class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
-              loading="lazy">
-            <div
-              class="absolute inset-0 bg-neutral-950/0 group-hover:bg-neutral-950/25 transition-colors duration-300 flex items-center justify-center pointer-events-none">
-              <span
-                class="opacity-0 group-hover:opacity-100 transition-all duration-300 p-2 sm:p-2.5 rounded-full bg-neutral-900/80 text-white backdrop-blur-md shadow-lg transform translate-y-2 group-hover:translate-y-0">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path>
-                </svg>
-              </span>
-            </div>
-          </div>
-          <!-- Documentation Image 11 -->
-          <div
-            class="doc-gallery-item relative aspect-[4/3] rounded-xl overflow-hidden border border-neutral-200/80 dark:border-neutral-800/80 bg-neutral-100 dark:bg-neutral-900 cursor-pointer group lightbox-trigger"
-            data-lightbox-src="assets/dokumentasi-kegiatan/WhatsApp Image 2026-11-04 at 00.17.17 (1).jpeg"
-            data-lightbox-title="Dokumentasi Kegiatan 11">
-            <img src="assets/dokumentasi-kegiatan/WhatsApp Image 2026-11-04 at 00.17.17 (1).jpeg"
-              alt="Dokumentasi Kegiatan Rafa Gyiza Rashieka"
-              class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
-              loading="lazy">
-            <div
-              class="absolute inset-0 bg-neutral-950/0 group-hover:bg-neutral-950/25 transition-colors duration-300 flex items-center justify-center pointer-events-none">
-              <span
-                class="opacity-0 group-hover:opacity-100 transition-all duration-300 p-2 sm:p-2.5 rounded-full bg-neutral-900/80 text-white backdrop-blur-md shadow-lg transform translate-y-2 group-hover:translate-y-0">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path>
-                </svg>
-              </span>
-            </div>
-          </div>
-          <!-- Documentation Image 12 -->
-          <div
-            class="doc-gallery-item relative aspect-[4/3] rounded-xl overflow-hidden border border-neutral-200/80 dark:border-neutral-800/80 bg-neutral-100 dark:bg-neutral-900 cursor-pointer group lightbox-trigger"
-            data-lightbox-src="assets/dokumentasi-kegiatan/WhatsApp Image 2026-11-04 at 00.17.17 (2).jpeg"
-            data-lightbox-title="Dokumentasi Kegiatan 12">
-            <img src="assets/dokumentasi-kegiatan/WhatsApp Image 2026-11-04 at 00.17.17 (2).jpeg"
-              alt="Dokumentasi Kegiatan Rafa Gyiza Rashieka"
-              class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
-              loading="lazy">
-            <div
-              class="absolute inset-0 bg-neutral-950/0 group-hover:bg-neutral-950/25 transition-colors duration-300 flex items-center justify-center pointer-events-none">
-              <span
-                class="opacity-0 group-hover:opacity-100 transition-all duration-300 p-2 sm:p-2.5 rounded-full bg-neutral-900/80 text-white backdrop-blur-md shadow-lg transform translate-y-2 group-hover:translate-y-0">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path>
-                </svg>
-              </span>
-            </div>
-          </div>
-          <!-- Documentation Image 13 -->
-          <div
-            class="doc-gallery-item relative aspect-[4/3] rounded-xl overflow-hidden border border-neutral-200/80 dark:border-neutral-800/80 bg-neutral-100 dark:bg-neutral-900 cursor-pointer group lightbox-trigger"
-            data-lightbox-src="assets/dokumentasi-kegiatan/WhatsApp Image 2026-11-04 at 00.17.17 (3).jpeg"
-            data-lightbox-title="Dokumentasi Kegiatan 13">
-            <img src="assets/dokumentasi-kegiatan/WhatsApp Image 2026-11-04 at 00.17.17 (3).jpeg"
-              alt="Dokumentasi Kegiatan Rafa Gyiza Rashieka"
-              class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
-              loading="lazy">
-            <div
-              class="absolute inset-0 bg-neutral-950/0 group-hover:bg-neutral-950/25 transition-colors duration-300 flex items-center justify-center pointer-events-none">
-              <span
-                class="opacity-0 group-hover:opacity-100 transition-all duration-300 p-2 sm:p-2.5 rounded-full bg-neutral-900/80 text-white backdrop-blur-md shadow-lg transform translate-y-2 group-hover:translate-y-0">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path>
-                </svg>
-              </span>
-            </div>
-          </div>
-          <!-- Documentation Image 14 -->
-          <div
-            class="doc-gallery-item relative aspect-[4/3] rounded-xl overflow-hidden border border-neutral-200/80 dark:border-neutral-800/80 bg-neutral-100 dark:bg-neutral-900 cursor-pointer group lightbox-trigger"
-            data-lightbox-src="assets/dokumentasi-kegiatan/WhatsApp Image 2026-11-04 at 00.17.17.jpeg"
-            data-lightbox-title="Dokumentasi Kegiatan 14">
-            <img src="assets/dokumentasi-kegiatan/WhatsApp Image 2026-11-04 at 00.17.17.jpeg"
-              alt="Dokumentasi Kegiatan Rafa Gyiza Rashieka"
-              class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
-              loading="lazy">
-            <div
-              class="absolute inset-0 bg-neutral-950/0 group-hover:bg-neutral-950/25 transition-colors duration-300 flex items-center justify-center pointer-events-none">
-              <span
-                class="opacity-0 group-hover:opacity-100 transition-all duration-300 p-2 sm:p-2.5 rounded-full bg-neutral-900/80 text-white backdrop-blur-md shadow-lg transform translate-y-2 group-hover:translate-y-0">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path>
-                </svg>
-              </span>
-            </div>
-          </div>
-          <!-- Documentation Image 15 -->
-          <div
-            class="doc-gallery-item relative aspect-[4/3] rounded-xl overflow-hidden border border-neutral-200/80 dark:border-neutral-800/80 bg-neutral-100 dark:bg-neutral-900 cursor-pointer group lightbox-trigger"
-            data-lightbox-src="assets/dokumentasi-kegiatan/WhatsApp Image 2026-11-04 at 00.17.18 (1).jpeg"
-            data-lightbox-title="Dokumentasi Kegiatan 15">
-            <img src="assets/dokumentasi-kegiatan/WhatsApp Image 2026-11-04 at 00.17.18 (1).jpeg"
-              alt="Dokumentasi Kegiatan Rafa Gyiza Rashieka"
-              class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
-              loading="lazy">
-            <div
-              class="absolute inset-0 bg-neutral-950/0 group-hover:bg-neutral-950/25 transition-colors duration-300 flex items-center justify-center pointer-events-none">
-              <span
-                class="opacity-0 group-hover:opacity-100 transition-all duration-300 p-2 sm:p-2.5 rounded-full bg-neutral-900/80 text-white backdrop-blur-md shadow-lg transform translate-y-2 group-hover:translate-y-0">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path>
-                </svg>
-              </span>
-            </div>
-          </div>
-          <!-- Documentation Image 16 -->
-          <div
-            class="doc-gallery-item relative aspect-[4/3] rounded-xl overflow-hidden border border-neutral-200/80 dark:border-neutral-800/80 bg-neutral-100 dark:bg-neutral-900 cursor-pointer group lightbox-trigger"
-            data-lightbox-src="assets/dokumentasi-kegiatan/WhatsApp Image 2026-11-04 at 00.17.18.jpeg"
-            data-lightbox-title="Dokumentasi Kegiatan 16">
-            <img src="assets/dokumentasi-kegiatan/WhatsApp Image 2026-11-04 at 00.17.18.jpeg"
-              alt="Dokumentasi Kegiatan Rafa Gyiza Rashieka"
-              class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
-              loading="lazy">
-            <div
-              class="absolute inset-0 bg-neutral-950/0 group-hover:bg-neutral-950/25 transition-colors duration-300 flex items-center justify-center pointer-events-none">
-              <span
-                class="opacity-0 group-hover:opacity-100 transition-all duration-300 p-2 sm:p-2.5 rounded-full bg-neutral-900/80 text-white backdrop-blur-md shadow-lg transform translate-y-2 group-hover:translate-y-0">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path>
-                </svg>
-              </span>
-            </div>
-          </div>
-          <!-- Documentation Image 17 -->
-          <div
-            class="doc-gallery-item relative aspect-[4/3] rounded-xl overflow-hidden border border-neutral-200/80 dark:border-neutral-800/80 bg-neutral-100 dark:bg-neutral-900 cursor-pointer group lightbox-trigger"
-            data-lightbox-src="assets/dokumentasi-kegiatan/WhatsApp Image 2026-11-04 at 00.17.19 (1).jpeg"
-            data-lightbox-title="Dokumentasi Kegiatan 17">
-            <img src="assets/dokumentasi-kegiatan/WhatsApp Image 2026-11-04 at 00.17.19 (1).jpeg"
-              alt="Dokumentasi Kegiatan Rafa Gyiza Rashieka"
-              class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
-              loading="lazy">
-            <div
-              class="absolute inset-0 bg-neutral-950/0 group-hover:bg-neutral-950/25 transition-colors duration-300 flex items-center justify-center pointer-events-none">
-              <span
-                class="opacity-0 group-hover:opacity-100 transition-all duration-300 p-2 sm:p-2.5 rounded-full bg-neutral-900/80 text-white backdrop-blur-md shadow-lg transform translate-y-2 group-hover:translate-y-0">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path>
-                </svg>
-              </span>
-            </div>
-          </div>
-          <!-- Documentation Image 18 -->
-          <div
-            class="doc-gallery-item relative aspect-[4/3] rounded-xl overflow-hidden border border-neutral-200/80 dark:border-neutral-800/80 bg-neutral-100 dark:bg-neutral-900 cursor-pointer group lightbox-trigger"
-            data-lightbox-src="assets/dokumentasi-kegiatan/WhatsApp Image 2026-11-04 at 00.17.19 (2).jpeg"
-            data-lightbox-title="Dokumentasi Kegiatan 18">
-            <img src="assets/dokumentasi-kegiatan/WhatsApp Image 2026-11-04 at 00.17.19 (2).jpeg"
-              alt="Dokumentasi Kegiatan Rafa Gyiza Rashieka"
-              class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
-              loading="lazy">
-            <div
-              class="absolute inset-0 bg-neutral-950/0 group-hover:bg-neutral-950/25 transition-colors duration-300 flex items-center justify-center pointer-events-none">
-              <span
-                class="opacity-0 group-hover:opacity-100 transition-all duration-300 p-2 sm:p-2.5 rounded-full bg-neutral-900/80 text-white backdrop-blur-md shadow-lg transform translate-y-2 group-hover:translate-y-0">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path>
-                </svg>
-              </span>
-            </div>
-          </div>
-          <!-- Documentation Image 19 -->
-          <div
-            class="doc-gallery-item relative aspect-[4/3] rounded-xl overflow-hidden border border-neutral-200/80 dark:border-neutral-800/80 bg-neutral-100 dark:bg-neutral-900 cursor-pointer group lightbox-trigger"
-            data-lightbox-src="assets/dokumentasi-kegiatan/WhatsApp Image 2026-11-04 at 00.17.19 (3).jpeg"
-            data-lightbox-title="Dokumentasi Kegiatan 19">
-            <img src="assets/dokumentasi-kegiatan/WhatsApp Image 2026-11-04 at 00.17.19 (3).jpeg"
-              alt="Dokumentasi Kegiatan Rafa Gyiza Rashieka"
-              class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
-              loading="lazy">
-            <div
-              class="absolute inset-0 bg-neutral-950/0 group-hover:bg-neutral-950/25 transition-colors duration-300 flex items-center justify-center pointer-events-none">
-              <span
-                class="opacity-0 group-hover:opacity-100 transition-all duration-300 p-2 sm:p-2.5 rounded-full bg-neutral-900/80 text-white backdrop-blur-md shadow-lg transform translate-y-2 group-hover:translate-y-0">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path>
-                </svg>
-              </span>
-            </div>
-          </div>
-          <!-- Documentation Image 20 -->
-          <div
-            class="doc-gallery-item relative aspect-[4/3] rounded-xl overflow-hidden border border-neutral-200/80 dark:border-neutral-800/80 bg-neutral-100 dark:bg-neutral-900 cursor-pointer group lightbox-trigger"
-            data-lightbox-src="assets/dokumentasi-kegiatan/WhatsApp Image 2026-11-04 at 00.17.19.jpeg"
-            data-lightbox-title="Dokumentasi Kegiatan 20">
-            <img src="assets/dokumentasi-kegiatan/WhatsApp Image 2026-11-04 at 00.17.19.jpeg"
-              alt="Dokumentasi Kegiatan Rafa Gyiza Rashieka"
-              class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
-              loading="lazy">
-            <div
-              class="absolute inset-0 bg-neutral-950/0 group-hover:bg-neutral-950/25 transition-colors duration-300 flex items-center justify-center pointer-events-none">
-              <span
-                class="opacity-0 group-hover:opacity-100 transition-all duration-300 p-2 sm:p-2.5 rounded-full bg-neutral-900/80 text-white backdrop-blur-md shadow-lg transform translate-y-2 group-hover:translate-y-0">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path>
-                </svg>
-              </span>
-            </div>
-          </div>
-          <!-- Documentation Image 21 -->
-          <div
-            class="doc-gallery-item relative aspect-[4/3] rounded-xl overflow-hidden border border-neutral-200/80 dark:border-neutral-800/80 bg-neutral-100 dark:bg-neutral-900 cursor-pointer group lightbox-trigger"
-            data-lightbox-src="assets/dokumentasi-kegiatan/WhatsApp Image 2026-11-04 at 00.17.20 (1).jpeg"
-            data-lightbox-title="Dokumentasi Kegiatan 21">
-            <img src="assets/dokumentasi-kegiatan/WhatsApp Image 2026-11-04 at 00.17.20 (1).jpeg"
-              alt="Dokumentasi Kegiatan Rafa Gyiza Rashieka"
-              class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
-              loading="lazy">
-            <div
-              class="absolute inset-0 bg-neutral-950/0 group-hover:bg-neutral-950/25 transition-colors duration-300 flex items-center justify-center pointer-events-none">
-              <span
-                class="opacity-0 group-hover:opacity-100 transition-all duration-300 p-2 sm:p-2.5 rounded-full bg-neutral-900/80 text-white backdrop-blur-md shadow-lg transform translate-y-2 group-hover:translate-y-0">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path>
-                </svg>
-              </span>
-            </div>
-          </div>
-          <!-- Documentation Image 22 -->
-          <div
-            class="doc-gallery-item relative aspect-[4/3] rounded-xl overflow-hidden border border-neutral-200/80 dark:border-neutral-800/80 bg-neutral-100 dark:bg-neutral-900 cursor-pointer group lightbox-trigger"
-            data-lightbox-src="assets/dokumentasi-kegiatan/WhatsApp Image 2026-11-04 at 00.17.20 (2).jpeg"
-            data-lightbox-title="Dokumentasi Kegiatan 22">
-            <img src="assets/dokumentasi-kegiatan/WhatsApp Image 2026-11-04 at 00.17.20 (2).jpeg"
-              alt="Dokumentasi Kegiatan Rafa Gyiza Rashieka"
-              class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
-              loading="lazy">
-            <div
-              class="absolute inset-0 bg-neutral-950/0 group-hover:bg-neutral-950/25 transition-colors duration-300 flex items-center justify-center pointer-events-none">
-              <span
-                class="opacity-0 group-hover:opacity-100 transition-all duration-300 p-2 sm:p-2.5 rounded-full bg-neutral-900/80 text-white backdrop-blur-md shadow-lg transform translate-y-2 group-hover:translate-y-0">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path>
-                </svg>
-              </span>
-            </div>
-          </div>
-          <!-- Documentation Image 23 -->
-          <div
-            class="doc-gallery-item relative aspect-[4/3] rounded-xl overflow-hidden border border-neutral-200/80 dark:border-neutral-800/80 bg-neutral-100 dark:bg-neutral-900 cursor-pointer group lightbox-trigger"
-            data-lightbox-src="assets/dokumentasi-kegiatan/WhatsApp Image 2026-11-04 at 00.17.20 (3).jpeg"
-            data-lightbox-title="Dokumentasi Kegiatan 23">
-            <img src="assets/dokumentasi-kegiatan/WhatsApp Image 2026-11-04 at 00.17.20 (3).jpeg"
-              alt="Dokumentasi Kegiatan Rafa Gyiza Rashieka"
-              class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
-              loading="lazy">
-            <div
-              class="absolute inset-0 bg-neutral-950/0 group-hover:bg-neutral-950/25 transition-colors duration-300 flex items-center justify-center pointer-events-none">
-              <span
-                class="opacity-0 group-hover:opacity-100 transition-all duration-300 p-2 sm:p-2.5 rounded-full bg-neutral-900/80 text-white backdrop-blur-md shadow-lg transform translate-y-2 group-hover:translate-y-0">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path>
-                </svg>
-              </span>
-            </div>
-          </div>
-          <!-- Documentation Image 24 -->
-          <div
-            class="doc-gallery-item relative aspect-[4/3] rounded-xl overflow-hidden border border-neutral-200/80 dark:border-neutral-800/80 bg-neutral-100 dark:bg-neutral-900 cursor-pointer group lightbox-trigger"
-            data-lightbox-src="assets/dokumentasi-kegiatan/WhatsApp Image 2026-11-04 at 00.17.20.jpeg"
-            data-lightbox-title="Dokumentasi Kegiatan 24">
-            <img src="assets/dokumentasi-kegiatan/WhatsApp Image 2026-11-04 at 00.17.20.jpeg"
-              alt="Dokumentasi Kegiatan Rafa Gyiza Rashieka"
-              class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
-              loading="lazy">
-            <div
-              class="absolute inset-0 bg-neutral-950/0 group-hover:bg-neutral-950/25 transition-colors duration-300 flex items-center justify-center pointer-events-none">
-              <span
-                class="opacity-0 group-hover:opacity-100 transition-all duration-300 p-2 sm:p-2.5 rounded-full bg-neutral-900/80 text-white backdrop-blur-md shadow-lg transform translate-y-2 group-hover:translate-y-0">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path>
-                </svg>
-              </span>
-            </div>
-          </div>
-          <!-- Documentation Image 25 -->
-          <div
-            class="doc-gallery-item relative aspect-[4/3] rounded-xl overflow-hidden border border-neutral-200/80 dark:border-neutral-800/80 bg-neutral-100 dark:bg-neutral-900 cursor-pointer group lightbox-trigger"
-            data-lightbox-src="assets/dokumentasi-kegiatan/WhatsApp Image 2026-11-04 at 00.22.07.jpeg"
-            data-lightbox-title="Dokumentasi Kegiatan 25">
-            <img src="assets/dokumentasi-kegiatan/WhatsApp Image 2026-11-04 at 00.22.07.jpeg"
-              alt="Dokumentasi Kegiatan Rafa Gyiza Rashieka"
-              class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
-              loading="lazy">
-            <div
-              class="absolute inset-0 bg-neutral-950/0 group-hover:bg-neutral-950/25 transition-colors duration-300 flex items-center justify-center pointer-events-none">
-              <span
-                class="opacity-0 group-hover:opacity-100 transition-all duration-300 p-2 sm:p-2.5 rounded-full bg-neutral-900/80 text-white backdrop-blur-md shadow-lg transform translate-y-2 group-hover:translate-y-0">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path>
-                </svg>
-              </span>
-            </div>
-          </div>
-          <!-- Documentation Image 26 -->
-          <div
-            class="doc-gallery-item relative aspect-[4/3] rounded-xl overflow-hidden border border-neutral-200/80 dark:border-neutral-800/80 bg-neutral-100 dark:bg-neutral-900 cursor-pointer group lightbox-trigger"
-            data-lightbox-src="assets/dokumentasi-kegiatan/WhatsApp Image 2026-11-04 at 00.22.08.jpeg"
-            data-lightbox-title="Dokumentasi Kegiatan 26">
-            <img src="assets/dokumentasi-kegiatan/WhatsApp Image 2026-11-04 at 00.22.08.jpeg"
-              alt="Dokumentasi Kegiatan Rafa Gyiza Rashieka"
-              class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
-              loading="lazy">
-            <div
-              class="absolute inset-0 bg-neutral-950/0 group-hover:bg-neutral-950/25 transition-colors duration-300 flex items-center justify-center pointer-events-none">
-              <span
-                class="opacity-0 group-hover:opacity-100 transition-all duration-300 p-2 sm:p-2.5 rounded-full bg-neutral-900/80 text-white backdrop-blur-md shadow-lg transform translate-y-2 group-hover:translate-y-0">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path>
-                </svg>
-              </span>
-            </div>
-          </div>
+        <!-- Documentation Filter Tabs -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-2.5 mt-8" id="doc-filter-tabs">
+          <button type="button" data-doc-filter="all"
+            class="doc-tab-btn active px-4 py-2 rounded-full text-xs font-semibold transition-all duration-200 border bg-copper-500 text-petrol-night border-copper-500 shadow-sm">
+            <span data-i18n="docs.tab.all">Semua</span>
+            <span class="doc-tab-count">32</span>
+          </button>
+          <button type="button" data-doc-filter="kegiatan"
+            class="doc-tab-btn px-4 py-2 rounded-full text-xs font-semibold transition-all duration-200 border bg-white/70 dark:bg-neutral-900/60 text-neutral-700 dark:text-neutral-300 border-neutral-200/80 dark:border-neutral-700 hover:border-copper-500/50">
+            <span data-i18n="docs.tab.activity">Kegiatan</span>
+            <span class="doc-tab-count">26</span>
+          </button>
+          <button type="button" data-doc-filter="proyek"
+            class="doc-tab-btn px-4 py-2 rounded-full text-xs font-semibold transition-all duration-200 border bg-white/70 dark:bg-neutral-900/60 text-neutral-700 dark:text-neutral-300 border-neutral-200/80 dark:border-neutral-700 hover:border-copper-500/50">
+            <span data-i18n="docs.tab.project">Proyek</span>
+            <span class="doc-tab-count">6</span>
+          </button>
+        </div>
+
+        <!-- Documentation Gallery (rendered by script.js from docData) -->
+        <div id="doc-gallery" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4.5 mt-10"></div>
+
+        <!-- Show More Documentation Toggle -->
+        <div id="doc-show-more-container" class="mt-10 text-center">
+          <button id="doc-show-more-btn" type="button" aria-controls="doc-gallery" aria-expanded="false"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-semibold bg-white dark:bg-neutral-900 text-neutral-800 dark:text-neutral-200 border border-neutral-300 dark:border-neutral-700 hover:border-copper-500 hover:text-copper-500 dark:hover:border-copper-500 dark:hover:text-copper-400 transition-all duration-200 shadow-sm hover:shadow-md">
+            <span id="doc-show-more-text" data-i18n="docs.showAll">Lihat Semua Dokumentasi</span>
+            <svg id="doc-show-more-icon" class="w-4 h-4 transition-transform duration-200" fill="none"
+              stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </button>
         </div>
 
       </div>
@@ -2846,8 +2499,8 @@
                 </span>
                 <div>
                   <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/50">WhatsApp</p>
-                  <p class="font-semibold text-white">+62 896-5027-2508</p>
-                  <a href="https://wa.me/6289650272508?text=Halo%20Rafa%2C%20saya%20melihat%20portofolio%20Anda%20dan%20ingin%20berdiskusi."
+                  <p class="font-semibold text-white">+62 813-3609-6291</p>
+                  <a href="https://wa.me/6281336096291?text=Halo%20Rafa%2C%20saya%20melihat%20portofolio%20Anda%20dan%20ingin%20berdiskusi."
                     target="_blank" rel="noopener noreferrer"
                     class="mt-2 inline-flex items-center gap-1.5 rounded-full border border-white/20 px-3 py-1 text-[10px] font-semibold uppercase tracking-wide text-white/80 transition-colors hover:border-copper-500/60 hover:text-copper-300">
                     <span data-i18n="contact.chatNow">Chat Sekarang</span>
@@ -2968,8 +2621,12 @@
                     <span data-i18n="form.name">Nama Lengkap</span> <span class="text-copper-400">*</span>
                   </label>
                   <input type="text" id="contact-name" name="name" required placeholder="Nama lengkap Anda"
-                    data-i18n-placeholder="form.namePlaceholder"
+                    data-i18n-placeholder="form.namePlaceholder" aria-describedby="contact-name-error"
                     class="contact-input w-full rounded-xl px-4 py-3 text-sm outline-none transition-colors">
+                  <p id="contact-name-error" data-field-error aria-live="polite"
+                    class="field-error text-[11px] font-medium" data-i18n="form.errName">
+                    Mohon isi nama lengkap Anda.
+                  </p>
                 </div>
 
                 <div class="space-y-1.5">
@@ -2978,8 +2635,12 @@
                     <span data-i18n="form.email">Alamat Email</span> <span class="text-copper-400">*</span>
                   </label>
                   <input type="email" id="contact-email" name="email" required placeholder="anda@perusahaan.com"
-                    data-i18n-placeholder="form.emailPlaceholder"
+                    data-i18n-placeholder="form.emailPlaceholder" aria-describedby="contact-email-error"
                     class="contact-input w-full rounded-xl px-4 py-3 text-sm outline-none transition-colors">
+                  <p id="contact-email-error" data-field-error aria-live="polite"
+                    class="field-error text-[11px] font-medium" data-i18n="form.errEmail">
+                    Masukkan alamat email yang valid.
+                  </p>
                 </div>
               </div>
 
@@ -2998,21 +2659,50 @@
               </div>
 
               <div class="space-y-1.5">
-                <label for="contact-message"
-                  class="block text-[10px] font-semibold uppercase tracking-[0.14em] text-white/60">
-                  <span data-i18n="form.message">Isi Pesan</span> <span class="text-copper-400">*</span>
-                </label>
-                <textarea id="contact-message" name="message" rows="4" required
+                <div class="flex items-baseline justify-between gap-3">
+                  <label for="contact-message"
+                    class="block text-[10px] font-semibold uppercase tracking-[0.14em] text-white/60">
+                    <span data-i18n="form.message">Isi Pesan</span> <span class="text-copper-400">*</span>
+                  </label>
+                  <!-- Live character counter for the message field -->
+                  <span id="contact-message-counter" data-char-counter aria-live="off"
+                    class="text-[10px] font-semibold tabular-nums tracking-wide text-white/45">0 / 1000</span>
+                </div>
+                <textarea id="contact-message" name="message" rows="4" required maxlength="1000"
                   placeholder="Tuliskan pesan atau detail peluang yang ingin didiskusikan..."
-                  data-i18n-placeholder="form.messagePlaceholder"
+                  data-i18n-placeholder="form.messagePlaceholder" aria-describedby="contact-message-error"
                   class="contact-input w-full resize-none rounded-xl px-4 py-3 text-sm outline-none transition-colors"></textarea>
+                <p id="contact-message-error" data-field-error aria-live="polite"
+                  class="field-error text-[11px] font-medium" data-i18n="form.errMessage">
+                  Tuliskan pesan Anda (minimal 10 karakter).
+                </p>
               </div>
 
+              <!-- Offline / failure fallback: hands the message over to WhatsApp -->
+              <a id="contact-wa-fallback" href="#" target="_blank" rel="noopener noreferrer" hidden
+                class="contact-wa-fallback items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs font-bold uppercase tracking-[0.1em]">
+                <svg class="h-4 w-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0 0 20.464 3.488" />
+                </svg>
+                <span data-i18n="form.waSend">Kirim lewat WhatsApp</span>
+              </a>
+
               <button type="submit" id="contact-submit"
-                class="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-copper-500 px-7 py-3.5 text-xs font-bold uppercase tracking-[0.12em] text-petrol-night transition-all duration-300 hover:bg-copper-600 hover:shadow-[0_0_28px_6px_rgba(196,121,74,0.35)] disabled:cursor-not-allowed disabled:opacity-80">
+                class="group relative isolate inline-flex w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-copper-500 px-7 py-3.5 text-xs font-bold uppercase tracking-[0.12em] text-petrol-night transition-all duration-300 hover:bg-copper-600 hover:shadow-[0_0_28px_6px_rgba(196,121,74,0.35)] disabled:cursor-not-allowed disabled:opacity-80">
+                <!-- Spinner shown while the request is in flight -->
+                <svg class="submit-spinner h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.5" stroke-opacity="0.25"></circle>
+                  <path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path>
+                </svg>
+                <!-- Checkmark drawn on success -->
+                <svg class="submit-check h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.75" stroke-linecap="round"
+                    stroke-linejoin="round"></path>
+                </svg>
                 <span id="contact-submit-label" data-i18n="form.submit">Kirim Pesan</span>
-                <svg class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" fill="none"
-                  stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="arrow-icon h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" fill="none"
+                  stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                     d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z">
                   </path>
@@ -3023,7 +2713,7 @@
 
               <p class="pt-1 text-center text-[11px] text-white/50">
                 <span data-i18n="form.orDirect">Atau langsung hubungi via</span>
-                <a href="https://wa.me/6289650272508?text=Halo%20Rafa%2C%20saya%20melihat%20portofolio%20Anda%20dan%20ingin%20berdiskusi."
+                <a href="https://wa.me/6281336096291?text=Halo%20Rafa%2C%20saya%20melihat%20portofolio%20Anda%20dan%20ingin%20berdiskusi."
                   target="_blank" rel="noopener noreferrer"
                   class="font-semibold text-copper-300 underline-offset-2 transition-colors hover:text-copper-200 hover:underline">WhatsApp</a>
               </p>
@@ -3108,8 +2798,8 @@
                 <path
                   d="M20.52 3.449C18.24 1.245 15.24 0 12.045 0 5.463 0 .104 5.334.101 11.893c0 2.096.549 4.14 1.595 5.945L0 24l6.335-1.652a11.9 11.9 0 005.71 1.447h.006c6.585 0 11.946-5.336 11.949-11.896 0-3.176-1.24-6.165-3.495-8.411m-8.474 18.3h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.002-5.45 4.455-9.885 9.942-9.885a9.83 9.83 0 016.99 2.896 9.78 9.78 0 012.9 6.994c-.003 5.45-4.456 9.886-9.947 9.886" />
               </svg>
-              <a href="https://wa.me/6289650272508" target="_blank" rel="noopener noreferrer"
-                class="transition-colors hover:text-copper-400">+62 896-5027-2508</a>
+              <a href="https://wa.me/6281336096291" target="_blank" rel="noopener noreferrer"
+                class="transition-colors hover:text-copper-400">+62 813-3609-6291</a>
             </li>
             <li class="flex items-start gap-3">
               <svg class="mt-0.5 h-4 w-4 shrink-0 text-copper-500" fill="none" stroke="currentColor"
@@ -3152,9 +2842,61 @@
   </footer>
 
   <!-- ========================================================================= -->
+  <!-- Project Case Study Modal (rendered by script.js)                          -->
+  <!-- ========================================================================= -->
+  <div id="project-modal" role="dialog" aria-modal="true" aria-labelledby="project-modal-title"
+    class="fixed inset-0 z-[60] hidden items-center justify-center p-4 sm:p-6">
+    <div class="project-modal-backdrop absolute inset-0 bg-neutral-950/85 backdrop-blur-md"></div>
+    <div id="project-modal-panel"
+      class="project-modal-panel relative z-10 flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl border border-neutral-200/80 bg-white shadow-2xl dark:border-neutral-800 dark:bg-neutral-900">
+      <button type="button" id="project-modal-close" aria-label="Tutup studi kasus" data-i18n-aria="a11y.closeProject"
+        class="absolute top-4 right-4 z-20 inline-flex h-10 w-10 items-center justify-center rounded-full bg-neutral-900/70 text-white backdrop-blur-md transition hover:bg-neutral-900">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+
+      <div class="overflow-y-auto overscroll-contain">
+        <div id="project-modal-media" class="hidden"></div>
+
+        <div class="p-6 sm:p-8">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="project-modal-category"
+              class="inline-flex items-center gap-1.5 rounded-full border border-copper-500/30 bg-copper-500/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-copper-700 dark:text-copper-300"></span>
+            <span id="project-modal-role"
+              class="inline-flex items-center rounded-full border border-neutral-200/80 bg-neutral-100 px-2.5 py-1 text-[10px] font-semibold text-neutral-600 dark:border-neutral-700/60 dark:bg-neutral-800/80 dark:text-neutral-300"></span>
+          </div>
+
+          <h3 id="project-modal-title"
+            class="mt-3 font-display text-xl font-extrabold leading-tight text-neutral-900 dark:text-white sm:text-2xl"></h3>
+          <p id="project-modal-summary" class="mt-3 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400"></p>
+
+          <dl class="mt-6 space-y-4">
+            <div>
+              <dt class="text-[10px] font-bold uppercase tracking-[0.16em] text-copper-700 dark:text-copper-300" data-i18n="projectModal.challenge">Tantangan</dt>
+              <dd id="project-modal-challenge" class="mt-1 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400"></dd>
+            </div>
+            <div>
+              <dt class="text-[10px] font-bold uppercase tracking-[0.16em] text-copper-700 dark:text-copper-300" data-i18n="projectModal.approach">Pendekatan</dt>
+              <dd id="project-modal-approach" class="mt-1 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400"></dd>
+            </div>
+            <div>
+              <dt class="text-[10px] font-bold uppercase tracking-[0.16em] text-copper-700 dark:text-copper-300" data-i18n="projectModal.result">Hasil</dt>
+              <dd id="project-modal-result" class="mt-1 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400"></dd>
+            </div>
+          </dl>
+
+          <div id="project-modal-tags" class="mt-6 flex flex-wrap gap-1.5"></div>
+          <div id="project-modal-links" class="mt-6 flex flex-wrap gap-2.5"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
   <!-- Universal Visual Documentation Lightbox Modal                             -->
   <!-- ========================================================================= -->
-  <div id="lightbox-modal"
+  <div id="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lightbox-title"
     class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 sm:p-6 backdrop-blur-md bg-neutral-950/85 transition-all duration-300">
     <div class="lightbox-backdrop absolute inset-0"></div>
     <div id="lightbox-modal-content"
@@ -3170,16 +2912,34 @@
       <!-- Image Preview Container -->
       <div
         class="relative w-full max-h-[75vh] overflow-hidden bg-neutral-950 flex items-center justify-center p-2 sm:p-4">
-        <img id="lightbox-img" src="" alt="Pratinjau Dokumentasi"
-          class="max-h-[70vh] w-auto max-w-full object-contain rounded-lg shadow-xl">
+        <div id="lightbox-loader" class="lightbox-loader absolute inset-0 flex items-center justify-center" aria-hidden="true">
+          <span class="lightbox-spinner"></span>
+        </div>
+        <img id="lightbox-img" alt="Pratinjau Dokumentasi"
+          class="lightbox-image max-h-[70vh] w-auto max-w-full object-contain rounded-lg shadow-xl">
+
+        <!-- Prev / Next -->
+        <button type="button" id="lightbox-prev" aria-label="Foto sebelumnya" data-i18n-aria="a11y.prevPhoto"
+          class="lightbox-nav lightbox-nav--prev">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path>
+          </svg>
+        </button>
+        <button type="button" id="lightbox-next" aria-label="Foto berikutnya" data-i18n-aria="a11y.nextPhoto"
+          class="lightbox-nav lightbox-nav--next">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
+          </svg>
+        </button>
       </div>
 
       <!-- Title Banner -->
       <div
-        class="px-6 py-4 border-t border-neutral-200/80 dark:border-neutral-800 bg-white/90 dark:bg-neutral-900/90 backdrop-blur-sm flex items-center justify-between">
+        class="px-6 py-4 border-t border-neutral-200/80 dark:border-neutral-800 bg-white/90 dark:bg-neutral-900/90 backdrop-blur-sm flex items-center justify-between gap-3">
         <h4 id="lightbox-title"
           class="text-xs sm:text-sm font-semibold text-neutral-800 dark:text-neutral-200 truncate"></h4>
-        <span class="text-[11px] text-neutral-400 dark:text-neutral-500 font-mono" data-i18n="a11y.esc">ESC untuk menutup</span>
+        <span id="lightbox-counter" aria-live="polite"
+          class="shrink-0 font-mono text-[11px] tabular-nums text-neutral-400 dark:text-neutral-500"></span>
       </div>
     </div>
   </div>
@@ -3203,7 +2963,7 @@
       <!-- Modal Image Container -->
       <div
         class="relative w-full max-h-[65vh] overflow-hidden bg-neutral-950 flex items-center justify-center p-2 sm:p-4">
-        <img id="cert-modal-img" src="" alt="Pratinjau Kredensial Sertifikat"
+        <img id="cert-modal-img" alt="Pratinjau Kredensial Sertifikat"
           class="max-h-[60vh] w-auto object-contain rounded-xl shadow-lg">
       </div>
 
@@ -3225,7 +2985,7 @@
   <!-- 10. FLOATING ACTIONS                                                      -->
   <!-- ========================================================================= -->
   <div class="fixed bottom-4 right-3 z-40 flex flex-col items-center gap-2.5 sm:bottom-5 sm:right-5 sm:gap-3">
-    <a href="https://wa.me/6289650272508?text=Halo%20Rafa%2C%20saya%20melihat%20portofolio%20Anda%20dan%20ingin%20berdiskusi."
+    <a href="https://wa.me/6281336096291?text=Halo%20Rafa%2C%20saya%20melihat%20portofolio%20Anda%20dan%20ingin%20berdiskusi."
       target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp dengan Rafa" data-i18n-aria="a11y.wa"
       class="float-action wa-pulse flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg">
       <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -3251,6 +3011,35 @@
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
       </svg>
     </button>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- 11. COMMAND PALETTE (Ctrl/Cmd + K quick navigation & search)               -->
+  <!-- ========================================================================= -->
+  <div id="command-palette" class="cmd-palette" role="dialog" aria-modal="true" aria-labelledby="cmd-title" hidden>
+    <div class="cmd-backdrop" data-cmd-close></div>
+    <div class="cmd-panel" role="combobox" aria-expanded="true" aria-haspopup="listbox" aria-owns="cmd-results">
+      <div class="cmd-search-row">
+        <svg class="cmd-search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" stroke-width="2"></circle>
+          <path stroke-linecap="round" stroke-width="2" d="m20 20-3.5-3.5"></path>
+        </svg>
+        <h2 id="cmd-title" class="sr-only">Command palette</h2>
+        <input id="cmd-input" type="text" autocomplete="off" spellcheck="false" role="textbox"
+          aria-autocomplete="list" aria-controls="cmd-results" aria-activedescendant=""
+          placeholder="Cari halaman, proyek, atau sertifikat..." data-i18n-placeholder="cmd.placeholder">
+        <kbd class="cmd-kbd">ESC</kbd>
+      </div>
+
+      <div id="cmd-results" class="cmd-results" role="listbox" aria-label="Hasil pencarian"></div>
+
+      <div class="cmd-footer">
+        <span class="cmd-hint"><kbd class="cmd-kbd">↑</kbd><kbd class="cmd-kbd">↓</kbd>
+          <span data-i18n="cmd.navigate">navigasi</span></span>
+        <span class="cmd-hint"><kbd class="cmd-kbd">↵</kbd> <span data-i18n="cmd.open">buka</span></span>
+        <span class="cmd-hint"><kbd class="cmd-kbd">esc</kbd> <span data-i18n="cmd.close">tutup</span></span>
+      </div>
+    </div>
   </div>
 
   <!-- External Interactive JavaScript -->
