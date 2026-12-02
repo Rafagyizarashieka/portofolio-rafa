@@ -45,6 +45,21 @@
       var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
       var useDark = stored ? stored === 'dark' : prefersDark;
       document.documentElement.classList.toggle('dark', useDark);
+
+      // Motion preference. Default follows the OS setting; an explicit choice is
+      // remembered. Applied here (before paint) so the page never flashes motion.
+      var storedMotion = null;
+      try { storedMotion = localStorage.getItem('motion'); } catch (err) { /* storage blocked */ }
+      var osReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var useMotion = storedMotion ? storedMotion === 'on' : !osReducedMotion;
+      document.documentElement.dataset.motion = useMotion ? 'on' : 'off';
+
+      // Marks that JS is running, so CSS can hold the hero entrance until the
+      // preloader lifts without ever hiding content when JS is disabled.
+      document.documentElement.classList.add('js');
+      window.setTimeout(function () {
+        if (document.body) document.body.classList.add('hero-ready');
+      }, 2600);
     })();
   </script>
 
@@ -232,6 +247,22 @@
             </svg>
           </button>
 
+          <!-- Motion on/off (WCAG 2.2.2 pause control) -->
+          <button type="button" id="motion-toggle" aria-label="Jeda animasi latar"
+            data-i18n-aria="a11y.motion" aria-pressed="true"
+            class="motion-toggle nav-icon-btn inline-flex h-10 w-10 items-center justify-center rounded-full border">
+            <svg class="motion-icon-on w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+              aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+            </svg>
+            <svg class="motion-icon-off w-[18px] h-[18px] hidden" fill="none" stroke="currentColor"
+              viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M18.364 5.636a9 9 0 11-12.728 0M12 3v9"></path>
+            </svg>
+          </button>
+
           <!-- CTA Button (Desktop) -->
           <a href="#contact"
             class="header-cta hidden items-center justify-center gap-2 rounded-full bg-copper-500 px-5 py-2.5 text-[11px] font-bold uppercase tracking-[0.1em] text-petrol-night shadow-copper transition-all duration-300 hover:-translate-y-0.5 hover:bg-copper-600">
@@ -321,7 +352,7 @@
 
             <!-- Main Heading — each word is wrapped for a staggered mask reveal.
                  The sr-only span keeps the full sentence for screen readers & SEO. -->
-            <h1 class="mt-7 font-display text-[2.6rem] font-extrabold leading-[1.04] sm:text-6xl lg:text-[4.1rem]"
+            <h1 class="mt-6 font-display text-[2.6rem] font-extrabold leading-[1.04] sm:text-6xl lg:text-[4.1rem]"
               data-hero-reveal>
               <span class="sr-only">Rafa Gyiza Rashieka</span>
               <span aria-hidden="true" class="block text-white" data-reveal-line>Rafa Gyiza</span>
@@ -337,7 +368,7 @@
             </p>
 
             <!-- Narrative -->
-            <p class="anim-up mx-auto mt-6 max-w-xl text-[15px] leading-relaxed text-white/75 md:mx-0"
+            <p class="anim-up mx-auto mt-5 max-w-xl text-[15px] leading-relaxed text-white/75 md:mx-0"
               style="--d: 0.38s">
               <span data-i18n="hero.lead">Merangkai logika sistem, menjaga kualitas aplikasi agar bebas dari bug, dan membangun solusi web yang ramah pengguna. Lulusan</span>
               <span class="font-semibold text-white" data-i18n="hero.degree">S1 Rekayasa Perangkat Lunak • UPI</span>
@@ -345,15 +376,28 @@
               <span data-i18n="hero.leadTail">— siap berkontribusi di dunia profesional.</span>
             </p>
 
+            <!-- Current focus: rotates through real QA / dev work.
+                 aria-live is off on purpose so screen readers read it once, not on every swap. -->
+            <p class="anim-up mx-auto mt-5 flex max-w-xl items-start gap-2.5 text-[11px] font-medium leading-relaxed text-white/50 md:mx-0"
+              style="--d: 0.42s">
+              <span class="mt-[0.4rem] inline-flex h-1.5 w-1.5 shrink-0 rounded-full bg-copper-400/90"></span>
+              <span class="min-w-0">
+                <span id="hero-now-label" class="text-copper-300/90">Sedang menguji</span>
+                <span class="mx-1 text-white/25" aria-hidden="true">/</span>
+                <span id="hero-now-text" class="inline-block text-white/65">test case untuk alur registrasi pengguna</span>
+              </span>
+            </p>
+
             <!-- CTA Buttons -->
-            <div class="anim-up mt-9 flex flex-wrap items-center justify-center gap-3 md:justify-start"
+            <div class="anim-up mt-7 flex flex-wrap items-center justify-center gap-3 md:justify-start"
               style="--d: 0.46s">
-              <a href="assets/portofolio-cv/CV_ATS_RAFA GYIZA RASHIEKA.pdf" download="CV_ATS_RAFA GYIZA RASHIEKA.pdf"
-                target="_blank" class="btn-copper magnetic-btn">
-                <span data-i18n="hero.downloadCv">Download CV</span>
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <a href="assets/portofolio-cv/CV_ATS_RAFA%20GYIZA%20RASHIEKA.pdf" target="_blank"
+                rel="noopener noreferrer" class="btn-copper magnetic-btn">
+                <span data-i18n="hero.viewCv">Lihat CV</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                    d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z">
+                  </path>
                 </svg>
               </a>
 
@@ -404,7 +448,7 @@
 
             <!-- Contact Meta -->
             <div
-              class="anim-up mt-9 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-xs text-white/60 md:justify-start"
+              class="anim-up mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-xs text-white/60 md:justify-start"
               style="--d: 0.54s">
               <a href="mailto:rafarashieka@gmail.com"
                 class="inline-flex items-center gap-2 transition-colors hover:text-copper-300">
@@ -443,11 +487,15 @@
           <div class="relative mx-auto w-full max-w-[19rem] pb-12 sm:max-w-[21rem] md:max-w-none lg:mx-0 lg:max-w-none">
             <div class="float-slow">
             <div class="portrait-frame relative" data-parallax>
-              <img src="assets/optimized/foto-pribadi/portrait-960.webp"
-                srcset="assets/optimized/foto-pribadi/portrait-640.webp 640w, assets/optimized/foto-pribadi/portrait-960.webp 960w"
-                sizes="(max-width: 640px) 304px, (max-width: 1024px) 336px, 464px" width="899" height="887"
-                alt="Foto profil Rafa Gyiza Rashieka" fetchpriority="high" decoding="async"
-                class="h-[24rem] w-full max-w-full object-cover object-top sm:h-[27rem] md:h-[26rem] lg:h-[29rem]">
+              <div class="portrait-media relative overflow-hidden rounded-[1.5rem]">
+                <img src="assets/optimized/foto-pribadi/portrait-960.webp"
+                  srcset="assets/optimized/foto-pribadi/portrait-640.webp 640w, assets/optimized/foto-pribadi/portrait-960.webp 960w"
+                  sizes="(max-width: 640px) 304px, (max-width: 1024px) 336px, 464px" width="899" height="887"
+                  alt="Foto profil Rafa Gyiza Rashieka" fetchpriority="high" decoding="async"
+                  class="block h-[24rem] w-full max-w-full object-cover object-top sm:h-[27rem] md:h-[26rem] lg:h-[29rem]">
+                <!-- QA-style scan sweep, hover only -->
+                <span class="portrait-scan" aria-hidden="true"></span>
+              </div>
               <div
                 class="pointer-events-none absolute -bottom-3 -right-3 h-24 w-24 rounded-br-[1.75rem] border-b-2 border-r-2 border-copper-500/60">
               </div>
@@ -513,13 +561,14 @@
     <!-- ========================================================================= -->
     <!-- 3. ABOUT ME SECTION (Cerita Singkat & Personal Branding)                  -->
     <!-- ========================================================================= -->
-    <section id="about" class="py-24 md:py-32 border-t border-line dark:border-neutral-800 relative">
+    <section id="about" class="fx-section py-24 md:py-32 border-t border-line dark:border-neutral-800 relative">
+      <div class="bg-grid-drift fx" aria-hidden="true"></div>
       <div class="max-w-5xl mx-auto px-5 sm:px-8">
 
         <!-- Section Header Badge & Title -->
         <div class="space-y-3">
           <div
-            class="section-label inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-copper-700 dark:text-copper-300">
+            class="section-label fx inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-copper-700 dark:text-copper-300">
             <span class="w-1.5 h-1.5 rounded-full bg-copper-500"></span>
             <span data-i18n="about.label">Tentang Saya • Get to Know Me</span>
           </div>
@@ -529,6 +578,14 @@
             data-i18n="about.title">
             Rafa Gyiza Rashieka — Merangkai Logika, Menjaga Kualitas, &amp; Menciptakan Solusi
           </h2>
+
+          <!-- Monitor trace: a QA heartbeat under the heading (decorative) -->
+          <svg class="trace-line fx" viewBox="0 0 540 34" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path class="trace-base"
+              d="M0 24h118l14-10 11 18 12-25 13 28 12-20 10 9h118l14-10 11 18 12-25 13 28 12-20 10 9h124" />
+            <path class="trace-pulse"
+              d="M0 24h118l14-10 11 18 12-25 13 28 12-20 10 9h118l14-10 11 18 12-25 13 28 12-20 10 9h124" />
+          </svg>
         </div>
 
         <!-- Narrative (Fun yet Professional Copywriting) -->
@@ -665,13 +722,14 @@
     <!-- ========================================================================= -->
     <!-- 4. SKILLS SECTION (Keahlian & Kompetensi)                                  -->
     <!-- ========================================================================= -->
-    <section id="skills" class="py-24 md:py-32 border-t border-line dark:border-neutral-800 relative">
+    <section id="skills" class="fx-section py-24 md:py-32 border-t border-line dark:border-neutral-800 relative">
+      <div class="bg-grid-drift fx" aria-hidden="true"></div>
       <div class="max-w-5xl mx-auto px-5 sm:px-8">
 
         <!-- Section Header Badge & Title -->
         <div class="space-y-3">
           <div
-            class="section-label inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-copper-700 dark:text-copper-300">
+            class="section-label fx inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-copper-700 dark:text-copper-300">
             <span class="w-1.5 h-1.5 rounded-full bg-copper-500"></span>
             <span data-i18n="skills.label">Keahlian & Tools</span>
           </div>
@@ -962,13 +1020,15 @@
     <!-- ========================================================================= -->
     <!-- 5. FEATURED PROJECTS SECTION (Proyek Pilihan & Portofolio Karya)          -->
     <!-- ========================================================================= -->
-    <section id="projects" class="py-24 md:py-32 border-t border-line dark:border-neutral-800 relative">
+    <section id="projects" class="fx-section py-24 md:py-32 border-t border-line dark:border-neutral-800 relative">
+      <div class="bg-grid-drift fx" aria-hidden="true"></div>
+      <div class="projects-ambient fx" aria-hidden="true"></div>
       <div class="max-w-5xl mx-auto px-5 sm:px-8">
 
         <!-- Section Header Badge & Title -->
         <div class="space-y-3">
           <div
-            class="section-label inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-copper-700 dark:text-copper-300">
+            class="section-label fx inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-copper-700 dark:text-copper-300">
             <span class="w-1.5 h-1.5 rounded-full bg-copper-500"></span>
             <span data-i18n="projects.label">Featured Projects • Proyek Pilihan</span>
           </div>
@@ -1544,13 +1604,14 @@
     <!-- ========================================================================= -->
     <!-- 6. EXPERIENCE SECTION (Professional & Organizational Experience)          -->
     <!-- ========================================================================= -->
-    <section id="experience" class="py-24 md:py-32 border-t border-line dark:border-neutral-800 relative">
+    <section id="experience" class="fx-section py-24 md:py-32 border-t border-line dark:border-neutral-800 relative">
+      <div class="bg-grid-drift fx" aria-hidden="true"></div>
       <div class="max-w-5xl mx-auto px-5 sm:px-8">
 
         <!-- Section Header Badge & Title -->
         <div class="space-y-3">
           <div
-            class="section-label inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-copper-700 dark:text-copper-300">
+            class="section-label fx inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-copper-700 dark:text-copper-300">
             <span class="w-1.5 h-1.5 rounded-full bg-copper-500"></span>
             <span data-i18n="exp.label">Pengalaman & Rekam Jejak • Experience</span>
           </div>
@@ -1590,11 +1651,12 @@
         <div
           class="relative border-l-2 border-neutral-200 dark:border-neutral-800 ml-3 sm:ml-5 pl-6 sm:pl-8 space-y-8 mt-12">
           <div class="timeline-progress" data-timeline-progress aria-hidden="true"></div>
+          <div class="timeline-packet fx" data-timeline-packet aria-hidden="true"></div>
 
           <!-- ----------------------------------------------------------------- -->
           <!-- Experience 1: System Designer & Project Administrator (Edu Health)-->
           <!-- ----------------------------------------------------------------- -->
-          <div class="timeline-item relative group animate-fade-in" data-category="professional">
+          <div class="timeline-item relative group" data-category="professional">
             <!-- Timeline Node -->
             <div
               class="timeline-node absolute -left-[31px] sm:-left-[39px] top-4 w-3.5 h-3.5 rounded-full bg-white dark:bg-neutral-950 border-2 border-copper-500 ring-4 ring-copper-500/20 transition-all duration-300">
@@ -1655,7 +1717,7 @@
           <!-- ----------------------------------------------------------------- -->
           <!-- Experience 2: Maintenance System Intern (PLN UP2D Jabar)          -->
           <!-- ----------------------------------------------------------------- -->
-          <div class="timeline-item relative group animate-fade-in" data-category="professional">
+          <div class="timeline-item relative group" data-category="professional">
             <!-- Timeline Node -->
             <div
               class="timeline-node absolute -left-[31px] sm:-left-[39px] top-4 w-3.5 h-3.5 rounded-full bg-white dark:bg-neutral-950 border-2 border-copper-500 ring-4 ring-copper-500/20 transition-all duration-300">
@@ -1719,7 +1781,7 @@
           <!-- ----------------------------------------------------------------- -->
           <!-- Experience 3: Vice President / Secretary (DPM UPI Cibiru)         -->
           <!-- ----------------------------------------------------------------- -->
-          <div class="timeline-item relative group animate-fade-in" data-category="organization">
+          <div class="timeline-item relative group" data-category="organization">
             <!-- Timeline Node -->
             <div
               class="timeline-node absolute -left-[31px] sm:-left-[39px] top-4 w-3.5 h-3.5 rounded-full bg-white dark:bg-neutral-950 border-2 border-copper-500 ring-4 ring-copper-500/20 transition-all duration-300">
@@ -1779,7 +1841,7 @@
           <!-- ----------------------------------------------------------------- -->
           <!-- Experience 4: Web Developer Intern (PT Masagi Energi Hijau)       -->
           <!-- ----------------------------------------------------------------- -->
-          <div class="timeline-item relative group animate-fade-in" data-category="professional">
+          <div class="timeline-item relative group" data-category="professional">
             <!-- Timeline Node -->
             <div
               class="timeline-node absolute -left-[31px] sm:-left-[39px] top-4 w-3.5 h-3.5 rounded-full bg-white dark:bg-neutral-950 border-2 border-copper-500 ring-4 ring-copper-500/20 transition-all duration-300">
@@ -1844,7 +1906,7 @@
           <!-- ----------------------------------------------------------------- -->
           <!-- Experience 5: Secretary, Student Representative Council (DPM)     -->
           <!-- ----------------------------------------------------------------- -->
-          <div class="timeline-item relative group animate-fade-in" data-category="organization">
+          <div class="timeline-item relative group" data-category="organization">
             <!-- Timeline Node -->
             <div
               class="timeline-node absolute -left-[31px] sm:-left-[39px] top-4 w-3.5 h-3.5 rounded-full bg-white dark:bg-neutral-950 border-2 border-copper-500 ring-4 ring-copper-500/20 transition-all duration-300">
@@ -1904,7 +1966,7 @@
           <!-- ----------------------------------------------------------------- -->
           <!-- Experience 6: Project Manager (Legislative Fair 2024)              -->
           <!-- ----------------------------------------------------------------- -->
-          <div class="timeline-item relative group animate-fade-in" data-category="committee">
+          <div class="timeline-item relative group" data-category="committee">
             <!-- Timeline Node -->
             <div
               class="timeline-node absolute -left-[31px] sm:-left-[39px] top-4 w-3.5 h-3.5 rounded-full bg-white dark:bg-neutral-950 border-2 border-copper-500 ring-4 ring-copper-500/20 transition-all duration-300">
@@ -1964,7 +2026,7 @@
           <!-- ----------------------------------------------------------------- -->
           <!-- Experience 7: Head, Legislative Body of HIMARPL                   -->
           <!-- ----------------------------------------------------------------- -->
-          <div class="timeline-item relative group animate-fade-in" data-category="organization">
+          <div class="timeline-item relative group" data-category="organization">
             <!-- Timeline Node -->
             <div
               class="timeline-node absolute -left-[31px] sm:-left-[39px] top-4 w-3.5 h-3.5 rounded-full bg-white dark:bg-neutral-950 border-2 border-copper-500 ring-4 ring-copper-500/20 transition-all duration-300">
@@ -2019,7 +2081,7 @@
           <!-- ----------------------------------------------------------------- -->
           <!-- Experience 8: Speaker (RPL 2024 Student Orientation)              -->
           <!-- ----------------------------------------------------------------- -->
-          <div class="timeline-item relative group animate-fade-in" data-category="committee">
+          <div class="timeline-item relative group" data-category="committee">
             <!-- Timeline Node -->
             <div
               class="timeline-node absolute -left-[31px] sm:-left-[39px] top-4 w-3.5 h-3.5 rounded-full bg-white dark:bg-neutral-950 border-2 border-copper-500 ring-4 ring-copper-500/20 transition-all duration-300">
@@ -2073,7 +2135,7 @@
           <!-- ----------------------------------------------------------------- -->
           <!-- Experience 9: Mentor (MABIMRPL)                                   -->
           <!-- ----------------------------------------------------------------- -->
-          <div class="timeline-item relative group animate-fade-in" data-category="committee">
+          <div class="timeline-item relative group" data-category="committee">
             <!-- Timeline Node -->
             <div
               class="timeline-node absolute -left-[31px] sm:-left-[39px] top-4 w-3.5 h-3.5 rounded-full bg-white dark:bg-neutral-950 border-2 border-copper-500 ring-4 ring-copper-500/20 transition-all duration-300">
@@ -2128,7 +2190,7 @@
           <!-- ----------------------------------------------------------------- -->
           <!-- Experience 10: Pengawas (Pengabdian kepada Masyarakat / PkM)       -->
           <!-- ----------------------------------------------------------------- -->
-          <div class="timeline-item relative group animate-fade-in" data-category="committee">
+          <div class="timeline-item relative group" data-category="committee">
             <!-- Timeline Node -->
             <div
               class="timeline-node absolute -left-[31px] sm:-left-[39px] top-4 w-3.5 h-3.5 rounded-full bg-white dark:bg-neutral-950 border-2 border-copper-500 ring-4 ring-copper-500/20 transition-all duration-300">
@@ -2183,7 +2245,7 @@
           <!-- ----------------------------------------------------------------- -->
           <!-- Experience 11: Staff, Student Representative Council Commission   -->
           <!-- ----------------------------------------------------------------- -->
-          <div class="timeline-item relative group animate-fade-in" data-category="organization">
+          <div class="timeline-item relative group" data-category="organization">
             <!-- Timeline Node -->
             <div
               class="timeline-node absolute -left-[31px] sm:-left-[39px] top-4 w-3.5 h-3.5 rounded-full bg-white dark:bg-neutral-950 border-2 border-copper-500 ring-4 ring-copper-500/20 transition-all duration-300">
@@ -2238,7 +2300,7 @@
           <!-- ----------------------------------------------------------------- -->
           <!-- Experience 12: Staff, HIMARPL Commission                          -->
           <!-- ----------------------------------------------------------------- -->
-          <div class="timeline-item relative group animate-fade-in" data-category="organization">
+          <div class="timeline-item relative group" data-category="organization">
             <!-- Timeline Node -->
             <div
               class="timeline-node absolute -left-[31px] sm:-left-[39px] top-4 w-3.5 h-3.5 rounded-full bg-white dark:bg-neutral-950 border-2 border-copper-500 ring-4 ring-copper-500/20 transition-all duration-300">
@@ -2299,13 +2361,14 @@
     <!-- 6. DOKUMENTASI SECTION (Documentation Gallery • Activities + Projects)     -->
     <!-- ========================================================================= -->
     <section id="documentation"
-      class="py-24 md:py-32 border-t border-line dark:border-neutral-800 relative">
+      class="fx-section py-24 md:py-32 border-t border-line dark:border-neutral-800 relative">
+      <div class="bg-grid-drift fx" aria-hidden="true"></div>
       <div class="max-w-6xl mx-auto px-5 sm:px-8">
 
         <!-- Section Header Badge & Title -->
         <div class="space-y-3">
           <div
-            class="section-label inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-copper-700 dark:text-copper-300">
+            class="section-label fx inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-copper-700 dark:text-copper-300">
             <span class="w-1.5 h-1.5 rounded-full bg-copper-500"></span>
             <span data-i18n="docs.label">Dokumentasi &amp; Proyek • Documentation Gallery</span>
           </div>
@@ -2342,7 +2405,10 @@
         </div>
 
         <!-- Documentation Gallery (rendered by script.js from docData) -->
-        <div id="doc-gallery" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4.5 mt-10"></div>
+        <div class="relative mt-10">
+          <div class="doc-scan fx" aria-hidden="true"></div>
+          <div id="doc-gallery" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4.5"></div>
+        </div>
 
         <!-- Show More Documentation Toggle -->
         <div id="doc-show-more-container" class="mt-10 text-center">
@@ -2362,13 +2428,14 @@
 
 
     <section id="certificates"
-      class="py-24 md:py-32 border-t border-line dark:border-neutral-800 relative">
+      class="fx-section py-24 md:py-32 border-t border-line dark:border-neutral-800 relative">
+      <div class="bg-grid-drift fx" aria-hidden="true"></div>
       <div class="max-w-6xl mx-auto px-5 sm:px-8">
 
         <!-- Section Header Badge & Title -->
         <div class="space-y-3">
           <div
-            class="section-label inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-copper-700 dark:text-copper-300">
+            class="section-label fx inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-copper-700 dark:text-copper-300">
             <span class="w-1.5 h-1.5 rounded-full bg-copper-500"></span>
             <span data-i18n="certs.label">Sertifikasi & Prestasi • Certifications & Awards</span>
           </div>
@@ -2429,17 +2496,17 @@
         class="contact-gradient absolute inset-0 bg-[linear-gradient(150deg,#04211f_0%,#0d332f_45%,#1d675d_100%)] opacity-95"></div>
       <div class="absolute inset-0 bg-grid opacity-[0.18]"></div>
       <div
-        class="pointer-events-none absolute -left-24 top-10 h-80 w-80 rounded-full bg-petrol-glow/30 blur-[140px]">
+        class="aurora-a pointer-events-none absolute -left-24 top-10 h-80 w-80 rounded-full bg-petrol-glow/30 blur-[140px]">
       </div>
       <div
-        class="pointer-events-none absolute -right-20 bottom-0 h-72 w-72 rounded-full bg-copper-500/15 blur-[130px]">
+        class="aurora-b pointer-events-none absolute -right-20 bottom-0 h-72 w-72 rounded-full bg-copper-500/15 blur-[130px]">
       </div>
 
       <div class="relative max-w-6xl mx-auto px-5 sm:px-8 py-24 md:py-32">
         <div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
 
           <!-- Left: Contact details -->
-          <div>
+          <div class="contact-col">
             <div class="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-copper-400">
               <span class="h-px w-6 bg-copper-500"></span>
               <span data-i18n="contact.label">Mari Terhubung</span>
@@ -2577,7 +2644,7 @@
 
           <!-- Right: Contact form -->
           <div
-            class="rounded-[2rem] border border-white/20 bg-white/10 p-7 shadow-2xl backdrop-blur-xl sm:p-9">
+            class="contact-card rounded-[2rem] border border-white/20 bg-white/10 p-7 shadow-2xl backdrop-blur-xl sm:p-9">
             <div class="mb-6">
               <h3 class="font-display text-lg font-bold text-white" data-i18n="form.title">Kirim Pesan Langsung</h3>
               <p class="mt-1 text-xs leading-relaxed text-white/60" data-i18n="form.lead">

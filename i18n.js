@@ -29,9 +29,15 @@
       'hero.withGpa': 'dengan',
       'hero.gpaLabel': 'IPK',
       'hero.leadTail': '— siap berkontribusi di dunia profesional.',
-      'hero.downloadCv': 'Download CV',
+      'hero.viewCv': 'Lihat CV',
       'hero.whatsapp': 'WhatsApp',
       'hero.discuss': 'Mari Berdiskusi',
+      'hero.now.testing': 'Sedang menguji',
+      'hero.now.building': 'Sedang membangun',
+      'hero.now.1': 'test case untuk alur registrasi pengguna',
+      'hero.now.2': 'antarmuka web dengan Laravel dan Tailwind',
+      'hero.now.3': 'endpoint REST API dengan Postman',
+      'hero.now.4': 'skrip otomasi dengan Selenium',
 
       'stats.projects': 'Proyek Digital',
       'stats.experience': 'Pengalaman',
@@ -151,7 +157,7 @@
       'cmd.navigate': 'navigasi',
       'cmd.open': 'buka',
       'cmd.close': 'tutup',
-      'cmd.cv': 'Unduh CV',
+      'cmd.cv': 'Lihat CV',
       'cmd.group.section': 'Bagian',
       'cmd.group.project': 'Proyek',
       'cmd.group.cert': 'Sertifikat',
@@ -185,6 +191,9 @@
       'a11y.top': 'Kembali ke atas',
       'a11y.search': 'Buka pencarian cepat',
       'a11y.localTime': 'Waktu lokal Bandung',
+      'a11y.motion': 'Jeda animasi latar',
+      'a11y.motionOff': 'Animasi latar dijeda. Klik untuk mengaktifkan.',
+      'a11y.motionOn': 'Animasi latar aktif. Klik untuk menjeda.',
       'meta.title': 'Rafa Gyiza Rashieka | QA Tester & Full-Stack Developer',
       'meta.description': 'Portofolio Rafa Gyiza Rashieka — S1 Software Engineering Graduate (UPI, IPK 3.76), QA Tester & Full-Stack Developer. Spesialis pengujian perangkat lunak, otomatisasi, dan pengembangan web.',
     },
@@ -207,9 +216,15 @@
       'hero.withGpa': 'with a',
       'hero.gpaLabel': 'GPA',
       'hero.leadTail': '— ready to contribute in the professional world.',
-      'hero.downloadCv': 'Download CV',
+      'hero.viewCv': 'View CV',
       'hero.whatsapp': 'WhatsApp',
       'hero.discuss': "Let's Talk",
+      'hero.now.testing': 'Testing',
+      'hero.now.building': 'Building',
+      'hero.now.1': 'test cases for the user sign-up flow',
+      'hero.now.2': 'web interfaces with Laravel and Tailwind',
+      'hero.now.3': 'REST API endpoints with Postman',
+      'hero.now.4': 'automation scripts with Selenium',
 
       'stats.projects': 'Digital Projects',
       'stats.experience': 'Experiences',
@@ -329,7 +344,7 @@
       'cmd.navigate': 'navigate',
       'cmd.open': 'open',
       'cmd.close': 'close',
-      'cmd.cv': 'Download CV',
+      'cmd.cv': 'View CV',
       'cmd.group.section': 'Sections',
       'cmd.group.project': 'Projects',
       'cmd.group.cert': 'Certificates',
@@ -363,6 +378,9 @@
       'a11y.top': 'Back to top',
       'a11y.search': 'Open quick search',
       'a11y.localTime': 'Bandung local time',
+      'a11y.motion': 'Pause background animation',
+      'a11y.motionOff': 'Background animation paused. Click to enable.',
+      'a11y.motionOn': 'Background animation running. Click to pause.',
       'meta.title': 'Rafa Gyiza Rashieka | QA Tester & Full-Stack Developer',
       'meta.description': 'Rafa Gyiza Rashieka\u2019s portfolio — Software Engineering graduate (UPI, GPA 3.76), QA Tester & Full-Stack Developer. Specialising in software testing, automation, and web development.',
     },
@@ -894,6 +912,8 @@
 
     if (typeof window.__rerenderCerts === 'function') window.__rerenderCerts();
     if (typeof window.__refreshProjectModal === 'function') window.__refreshProjectModal();
+    if (typeof window.__refreshHeroNow === 'function') window.__refreshHeroNow();
+    if (typeof window.__refreshMotionUi === 'function') window.__refreshMotionUi();
   }
 
   function initialLanguage() {

@@ -77,6 +77,111 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ---------------------------------------------------------------------------
+  // 1b. Ambient motion toggle (WCAG 2.2.2 pause control)
+  // ---------------------------------------------------------------------------
+  const motionToggleBtn = document.getElementById('motion-toggle');
+  const motionIconOn = document.querySelector('.motion-icon-on');
+  const motionIconOff = document.querySelector('.motion-icon-off');
+
+  function syncMotionUi() {
+    const enabled = document.documentElement.dataset.motion !== 'off';
+    if (motionIconOn) motionIconOn.classList.toggle('hidden', !enabled);
+    if (motionIconOff) motionIconOff.classList.toggle('hidden', enabled);
+    if (motionToggleBtn) {
+      motionToggleBtn.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+      motionToggleBtn.setAttribute('aria-label', t(
+        enabled ? 'a11y.motionOn' : 'a11y.motionOff',
+        enabled ? 'Animasi latar aktif. Klik untuk menjeda.' : 'Animasi latar dijeda. Klik untuk mengaktifkan.'
+      ));
+    }
+  }
+
+  function setMotion(enabled) {
+    document.documentElement.dataset.motion = enabled ? 'on' : 'off';
+    try {
+      localStorage.setItem('motion', enabled ? 'on' : 'off');
+    } catch (err) { /* storage blocked */ }
+    syncMotionUi();
+  }
+
+  syncMotionUi();
+
+  if (motionToggleBtn) {
+    motionToggleBtn.addEventListener('click', () => {
+      setMotion(document.documentElement.dataset.motion === 'off');
+    });
+  }
+
+  // Re-label the button when the language changes
+  window.__refreshMotionUi = syncMotionUi;
+
+  // Follow OS motion changes only while the visitor has not chosen explicitly
+  window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', (e) => {
+    let chosen = null;
+    try { chosen = localStorage.getItem('motion'); } catch (err) { /* storage blocked */ }
+    if (chosen) return;
+    document.documentElement.dataset.motion = e.matches ? 'off' : 'on';
+    syncMotionUi();
+  });
+
+  // ---------------------------------------------------------------------------
+  // 1c. Ambient motion: only animate the sections that are on screen
+  // ---------------------------------------------------------------------------
+  const fxSections = Array.from(document.querySelectorAll('.fx-section'));
+
+  function setFxActive(section, active) {
+    section.classList.toggle('fx-active', active);
+  }
+
+  if (fxSections.length && 'IntersectionObserver' in window) {
+    const fxObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => setFxActive(entry.target, entry.isIntersecting));
+    }, { threshold: 0.08 });
+
+    fxSections.forEach((section) => fxObserver.observe(section));
+
+    // Stop everything while the tab is in the background
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) return;
+      fxSections.forEach((section) => setFxActive(section, false));
+    });
+  } else {
+    // No IntersectionObserver: leave the sections active rather than frozen
+    fxSections.forEach((section) => setFxActive(section, true));
+  }
+
+  // The timeline packet travels the full rail; measure it on resize.
+  const timelinePacket = document.querySelector('[data-timeline-packet]');
+  const timelineRailParent = timelinePacket ? timelinePacket.parentElement : null;
+
+  function measureTimelinePacket() {
+    if (!timelinePacket || !timelineRailParent) return;
+    const height = timelineRailParent.getBoundingClientRect().height;
+    timelinePacket.style.setProperty('--packet-travel', `${Math.max(0, height - 7)}px`);
+  }
+
+  measureTimelinePacket();
+  window.addEventListener('resize', measureTimelinePacket, { passive: true });
+  window.setTimeout(measureTimelinePacket, 1200);
+
+  // The trace pulse needs the real path length so the dash always matches it.
+  const tracePaths = Array.from(document.querySelectorAll('.trace-line .trace-pulse'));
+
+  function measureTrace() {
+    tracePaths.forEach((path) => {
+      if (typeof path.getTotalLength !== 'function') return;
+      const len = path.getTotalLength();
+      if (!len) return;
+      path.style.setProperty('--trace-len', `${len.toFixed(1)}`);
+      path.style.setProperty('--trace-dash', `${(len * 0.16).toFixed(1)}`);
+      path.style.setProperty('--trace-gap', `${(len * 0.84).toFixed(1)}`);
+    });
+  }
+
+  measureTrace();
+  window.addEventListener('resize', measureTrace, { passive: true });
+
+  // ---------------------------------------------------------------------------
   // 2. Mobile Navigation Menu Toggle
   // ---------------------------------------------------------------------------
   const mobileMenuBtn = document.getElementById('mobile-menu-btn');
@@ -292,8 +397,9 @@ document.addEventListener('DOMContentLoaded', () => {
         : `<a href="${cert.file}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-neutral-100 hover:bg-neutral-200 dark:bg-neutral-800 dark:hover:bg-neutral-700 text-neutral-800 dark:text-neutral-200 border border-neutral-200/80 dark:border-neutral-700/60 transition-all duration-200"><span>${t('cert.viewPdf', 'Lihat PDF')}</span>${svgExternal}</a>`;
 
       const card = document.createElement('div');
-      card.className = 'cert-card group flex flex-col justify-between overflow-hidden rounded-2xl bg-white/70 dark:bg-neutral-900/60 border border-neutral-200/80 dark:border-neutral-800 hover:border-copper-500/50 dark:hover:border-copper-500/50 shadow-sm transition-all duration-300';
+      card.className = 'cert-card fx group flex flex-col justify-between overflow-hidden rounded-2xl bg-white/70 dark:bg-neutral-900/60 border border-neutral-200/80 dark:border-neutral-800 hover:border-copper-500/50 dark:hover:border-copper-500/50 shadow-sm transition-all duration-300';
       card.style.animationDelay = `${(idx % 8) * 35}ms`;
+      card.style.setProperty('--glint-i', String(idx % 8));
       card.classList.add('animate-fade-in');
 
       card.innerHTML = `
@@ -1538,13 +1644,34 @@ document.addEventListener('DOMContentLoaded', () => {
   // 8. Preloader (branded intro, auto-dismiss)
   // ---------------------------------------------------------------------------
   const preloader = document.getElementById('preloader');
+  const heroRevealTarget = document.querySelector('[data-hero-reveal]');
+
+  /**
+   * Reveal the hero heading.
+   *
+   * Writes the class directly instead of relying on window.__playHeroReveal:
+   * that helper is defined further down, and repeat visits used to dismiss the
+   * preloader without ever calling it — leaving the <h1> stuck at opacity 0.
+   */
+  let heroRevealed = false;
+
+  function revealHeroNow() {
+    if (heroRevealed) return;
+    heroRevealed = true;
+    if (heroRevealTarget) heroRevealTarget.classList.add('is-revealed');
+  }
+
+  // Hero entrance animations stay paused until the curtain lifts, so they are
+  // not spent behind the preloader. The safety net below always releases them.
+  function markHeroReady() {
+    document.body.classList.add('hero-ready');
+  }
 
   function dismissPreloader() {
     if (preloader) preloader.classList.add('is-done');
+    markHeroReady();
     // Kick off the hero word reveal once the intro curtain is gone
-    if (typeof window.__playHeroReveal === 'function') {
-      window.setTimeout(() => window.__playHeroReveal(), 120);
-    }
+    window.setTimeout(revealHeroNow, 120);
   }
 
   if (preloader) {
@@ -1558,7 +1685,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (seenBefore) {
+      // No intro, but the hero entrance must still play
       preloader.classList.add('is-instant', 'is-done');
+      markHeroReady();
+      window.setTimeout(revealHeroNow, 60);
     } else if (document.readyState === 'complete') {
       setTimeout(dismissPreloader, 250);
     } else {
@@ -1566,12 +1696,18 @@ document.addEventListener('DOMContentLoaded', () => {
       // Safety net in case the load event never fires
       setTimeout(dismissPreloader, 2000);
     }
+  } else {
+    // No preloader in the DOM: reveal the hero right away
+    markHeroReady();
+    revealHeroNow();
   }
 
-  // No preloader in the DOM: reveal the hero right away
-  if (!preloader && typeof window.__playHeroReveal === 'function') {
-    window.__playHeroReveal();
-  }
+  // Absolute safety net: the heading must never stay invisible, whatever
+  // happened above (blocked storage, missed load event, partial JS failure).
+  window.setTimeout(() => {
+    markHeroReady();
+    revealHeroNow();
+  }, 2600);
 
   // ---------------------------------------------------------------------------
   // 9. Scroll-driven chrome: sticky nav, progress bar, back-to-top ring
@@ -1655,11 +1791,17 @@ document.addEventListener('DOMContentLoaded', () => {
   // Only elements that start below the fold get the reveal treatment, so nothing
   // already on screen ever flashes hidden, and content stays visible without JS.
   const revealElements = Array.from(document.querySelectorAll(
-    '#about .glass-card, #skills .glass-card, #skills .marquee, #projects .project-card, #documentation .doc-gallery-item, .section-label'
+    '#about .glass-card, #skills .glass-card, #skills .marquee, ' +
+    '#projects .project-card, #experience .timeline-item, ' +
+    '#documentation .doc-gallery-item, #certificates #cert-grid, ' +
+    '#contact .contact-col, #contact .contact-card, .section-label'
   ));
 
   if ('IntersectionObserver' in window && !prefersReducedMotion) {
+    let revealObserverReported = false;
+
     const revealObserver = new IntersectionObserver((entries) => {
+      revealObserverReported = true;
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add('is-visible');
@@ -1668,18 +1810,28 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }, { threshold: 0, rootMargin: '0px 0px 120px 0px' });
 
-    revealElements.forEach((el, index) => {
-      if (el.getBoundingClientRect().top > window.innerHeight) {
-        el.classList.add('reveal');
-        el.style.transitionDelay = `${(index % 4) * 70}ms`;
-        revealObserver.observe(el);
-      }
+    revealElements.forEach((el) => {
+      if (el.getBoundingClientRect().top <= window.innerHeight) return;
+
+      el.classList.add('reveal');
+
+      // Stagger within the element's own container so grids and the timeline
+      // cascade in order instead of using one global index.
+      const siblings = el.parentElement ? Array.from(el.parentElement.children) : [];
+      const position = Math.max(0, siblings.indexOf(el));
+      el.style.transitionDelay = `${(position % 6) * 60}ms`;
+
+      revealObserver.observe(el);
     });
 
-    // Failsafe: nothing stays invisible, whatever happens to the observer
+    // Failsafe: only force everything visible when the observer never reported
+    // at all (broken IntersectionObserver). A blanket timeout here used to
+    // reveal every section after 6s, which killed the animation for anyone who
+    // scrolled down later.
     window.setTimeout(() => {
+      if (revealObserverReported) return;
       revealElements.forEach(el => el.classList.add('is-visible'));
-    }, 6000);
+    }, 4000);
   }
 
   // ---------------------------------------------------------------------------
@@ -1842,8 +1994,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function playHeroReveal() {
-    if (!heroReveal) return;
-    heroReveal.classList.add('is-revealed');
+    revealHeroNow();
   }
 
   buildHeroReveal();
@@ -1853,8 +2004,58 @@ document.addEventListener('DOMContentLoaded', () => {
     playHeroReveal();
   }
 
-  // Expose so the preloader can trigger the reveal once it disappears
+  // Kept for compatibility with the preloader flow and any external caller
   window.__playHeroReveal = playHeroReveal;
+
+  // ---------------------------------------------------------------------------
+  // 15b. Hero: rotating current-focus line
+  // ---------------------------------------------------------------------------
+  const heroNowLabel = document.getElementById('hero-now-label');
+  const heroNowText = document.getElementById('hero-now-text');
+
+  // Each entry pairs a label key with the activity shown next to it.
+  const heroNowItems = [
+    { label: 'hero.now.testing', text: 'hero.now.1' },
+    { label: 'hero.now.building', text: 'hero.now.2' },
+    { label: 'hero.now.testing', text: 'hero.now.3' },
+    { label: 'hero.now.building', text: 'hero.now.4' },
+  ];
+
+  const HERO_NOW_INTERVAL = 5200;
+  const HERO_NOW_FADE = 260;
+
+  let heroNowIndex = 0;
+  let heroNowTimer = null;
+
+  function renderHeroNow(index) {
+    const item = heroNowItems[index % heroNowItems.length];
+    if (!item) return;
+    if (heroNowLabel) heroNowLabel.textContent = t(item.label, heroNowLabel.textContent);
+    if (heroNowText) heroNowText.textContent = t(item.text, heroNowText.textContent);
+  }
+
+  function startHeroNow() {
+    if (!heroNowText || prefersReducedMotion) return;
+    window.clearInterval(heroNowTimer);
+
+    heroNowTimer = window.setInterval(() => {
+      // Pause while the tab is hidden or the hero is scrolled out of view
+      if (document.hidden || window.scrollY > window.innerHeight) return;
+
+      heroNowIndex += 1;
+      heroNowText.classList.add('is-swapping');
+      window.setTimeout(() => {
+        renderHeroNow(heroNowIndex);
+        heroNowText.classList.remove('is-swapping');
+      }, HERO_NOW_FADE);
+    }, HERO_NOW_INTERVAL);
+  }
+
+  renderHeroNow(0);
+  startHeroNow();
+
+  // Re-render in the new language without waiting for the next tick
+  window.__refreshHeroNow = () => renderHeroNow(heroNowIndex);
 
   // ---------------------------------------------------------------------------
   // 16. Magnetic buttons (desktop pointers only)
@@ -2046,7 +2247,7 @@ document.addEventListener('DOMContentLoaded', () => {
         { label: 'GitHub', href: 'https://github.com/rafagyizarashieka' },
         { label: 'LinkedIn', href: 'https://www.linkedin.com/in/rafa-rashieka' },
         { label: 'Instagram', href: 'https://instagram.com/rafargr_' },
-        { label: t('cmd.cv', 'Download CV'), href: 'assets/portofolio-cv/CV_ATS_RAFA GYIZA RASHIEKA.pdf' },
+        { label: t('cmd.cv', 'Lihat CV'), href: 'assets/portofolio-cv/CV_ATS_RAFA%20GYIZA%20RASHIEKA.pdf' },
       ].forEach((link) => {
         items.push({
           group: 'link',
